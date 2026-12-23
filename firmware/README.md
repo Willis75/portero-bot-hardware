@@ -27,7 +27,7 @@ Usa Arduino 3.x (plataforma pioarduino, versión fija en `platformio.ini`): el 2
    - `OTA_USERNAME` / `OTA_PASSWORD`: para subir firmware OTA
    - `HEALTHCHECK_URL`: opcional (healthchecks.io)
 
-4. **Build + flash via USB** (primera vez):
+4. **Build + flash via USB** (primera vez). La placa no tiene reinicio automático: mantener **BOOT**, pulsar y soltar **RESET**, soltar BOOT y entonces cargar; al terminar, pulsar RESET:
    ```
    cd firmware/
    pio run --target upload --upload-port COM4   # ajustar COM port

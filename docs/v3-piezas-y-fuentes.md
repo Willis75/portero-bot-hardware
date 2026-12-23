@@ -76,4 +76,6 @@ C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C
 - Repetido: ERC 0, 434 comprobaciones del circuito sin fallas, DRC 0 errores y los 3 avisos conocidos, 0 sin conectar, paridad 0, `36_` sin fallas. Pads de la placa = circuito. Panel = placa (piezas, redes y 968 pistas y vías). BOM y CPL con las 101 piezas; el zip coincide con `gerbers/`.
 - PS1: la MORNSUN equivalente admite 1000 µF a la salida; hay 200 µF nominales.
 - Mejoras opcionales, no impiden pedir: (1) U3 siempre está alimentado, así que su TXD choca con un adaptador conectado a RX de J7: usar el USB, o J7 solo para leer; (2) C10 queda a 8.8 mm de la pata 28 de U2.
+- Q1–Q4 (C8327, S8050): 1 emisor, 2 base, 3 colector, leído en su hoja; coincide con la huella.
+- Más mejoras opcionales: (3) DTR/RTS de U3 sin conectar, cada carga por USB pide BOOT y RESET a mano; (4) sin resistencia base-emisor (10 kΩ es lo habitual) en Q1–Q4.
 - Sin verificar: funcionamiento en hardware y existencias del día del pedido.

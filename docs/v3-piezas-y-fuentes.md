@@ -64,6 +64,8 @@ C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C
 - **U3:** C84681 tiene existencias, pero JLCPCB pone solo la C7464026: elegirla a mano cada vez que se suba el BOM. **J3** se palomea a mano (pieza «difícil», posible cargo extra).
 
 ## Antes de pedir en JLCPCB (visto en su vista previa, 2026-12-23)
-- **Giros del CPL por corregir:** U1 (antena sale a la izquierda, va arriba), U3, U4, J7 e ISO1–ISO4. Falta revisar la pata 1 de las demás (Q, U2, Y1, LED, diodos, K).
-- **Rieles:** el ensamble Standard agrega dos de 5 mm (110 × 100). Si quedan a izquierda y derecha, J1, J2 y J3 sobresalen (J3 1.28 mm) y chocan con el riel: confirmar de qué lado van.
+- **Giros del CPL: corregidos** con la tabla `GIRO` de `scripts/37_fab_v3.py` (U1, U2, U3 e ISO1–ISO4 −90°, U4 180°, J7 90°). Comprobado en su vista previa 2D: pata 1 de todos los chips, diodos, LED, C26 y Y1; por la cara de abajo, K1–K4, Q1–Q4, J1, J2, PS1 y borneras caen en sus agujeros. Si cambia un código LCSC, volver a mirarlo.
+- LED2, LED3, LED4 y LED6 llevan el ánodo hacia abajo; LED1 y LED5, hacia arriba. Es a propósito.
+- **Al procesar el BOM, JLCPCB cambia U3 a C7464026 y desmarca J3:** volver a elegir C84681 y marcar J3 antes de seguir.
+- **Rieles, SIN RESOLVER:** el ensamble Standard agrega dos de 5 mm (110 × 100). No dice de qué lado: la placa es cuadrada. A izquierda/derecha topan con lo que sobresale de J1 (0.25), J2 (0.31) y J3 (1.28 mm); arriba, la antena de U1 queda a 0.26 mm del corte. Opciones: (a) rieles propios arriba y abajo con ranura fresada de 2 mm y pestañas, «Added by Customer»; cambia Gerbers y precio; (b) rieles de JLCPCB, pedir el lado en «PCB Remark» y activar «Confirm Parts Placement».
 - U1 y C26 obligan a ensamble Standard.

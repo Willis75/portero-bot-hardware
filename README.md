@@ -1,6 +1,12 @@
-# Portero Bot — Hardware V2
+# Portero Bot — Hardware
 
-Custom PCB and ESP32 firmware for the Claustro4 gate controller system.
+> **Versión vigente: V3 (4 relevadores).** Diseño terminado, compra en pausa, sin probar en hardware.
+> Todo lo necesario para verla, pedirla y probarla: **[docs/v3/LEEME.md](docs/v3/LEEME.md)**.
+> La V2, descrita abajo, **no se debe fabricar**: tiene mal conectados los relevadores. La API vigente está en [firmware/README.md](firmware/README.md).
+
+![Placa V3](docs/v3/v3-conectores.png)
+
+# V2 (histórico)
 
 ## Overview
 

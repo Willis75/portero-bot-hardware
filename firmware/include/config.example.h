@@ -30,25 +30,7 @@
 #define HEALTHCHECK_URL     "https://hc-ping.com/REEMPLAZA-CON-UUID"
 #define HEALTHCHECK_PERIOD_MS  60000  // 60 segundos
 
-// === Hardware: pin assignments (NO cambiar - hardware fijo V2) ===
-// ESP32-WROOM-32E -> W5500 SPI
-#define PIN_ETH_CS          5
-#define PIN_ETH_INT         26
-#define PIN_ETH_RST         27
-#define PIN_SPI_SCK         18
-#define PIN_SPI_MISO        19
-#define PIN_SPI_MOSI        23
-
-// Reles (GPIO output)
-#define PIN_RELAY_ENTRADA   32  // K1 - portón entrada
-#define PIN_RELAY_SALIDA    33  // K2 - portón salida
-#define PIN_RELAY_PEATONAL  25  // K3 - portón peatonal
-
-// LEDs indicadores (en hardware solo LED1=3V3 y LED5=5V; ningun GPIO controla LED)
-// LEDs son indicadores power-on directamente conectados al rail
-
-// === Timing ===
-#define RELAY_PULSE_MS      500     // Duracion del cierre de contacto (simula presionar botón)
-#define RELAY_COOLDOWN_MS   2000    // Tiempo minimo entre activaciones del mismo relé
-#define WATCHDOG_TIMEOUT_S  5       // Task watchdog
+// === HTTP ===
 #define HTTP_PORT           80
+
+// Pines y tiempos de los pulsos: include/placa_v3.h (fijos de la placa, no van aquí)

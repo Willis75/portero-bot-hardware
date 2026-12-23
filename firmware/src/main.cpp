@@ -1,15 +1,19 @@
-// portero-bot-v2 firmware
-// ESP32-WROOM-32E + W5500 Ethernet + 3 reles SRD-05VDC
+// portero-bot V3 firmware
+// ESP32-WROOM-32E + W5500 Ethernet + 3 portones + K4 de reserva (sin ruta en la API)
 // HTTP API + OTA + WiFi fallback
 
 #include <Arduino.h>
-#include <SPI.h>
 #include <ETH.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <ESPAsyncWebServer.h>
 #include <ElegantOTA.h>
+#include <driver/gpio.h>
 #include <esp_task_wdt.h>
+#include <esp_timer.h>
+
+#include "placa_v3.h"
+#include "pulso.h"
 
 #if __has_include("config.h")
   #include "config.h"
@@ -22,12 +26,17 @@
 AsyncWebServer server(HTTP_PORT);
 volatile bool ethConnected = false;
 volatile bool wifiConnected = false;
-unsigned long lastRelayActivation[3] = {0, 0, 0};
-unsigned long lastHealthcheck = 0;
-unsigned long bootTime = 0;
 
-const char* GATE_NAMES[3] = {"entrada", "salida", "peatonal"};
-const int GATE_PINS[3] = {PIN_RELAY_ENTRADA, PIN_RELAY_SALIDA, PIN_RELAY_PEATONAL};
+using placa::CANALES;
+using placa::NUM_CANALES;
+
+// Solo los escribe la tarea del servidor HTTP; el temporizador únicamente apaga el pin.
+EstadoCanal estado[NUM_CANALES];
+esp_timer_handle_t temporizador[NUM_CANALES] = {};
+
+// 64 bits: no se desborda a los 49.7 días como millis()
+uint64_t ahoraMs() { return esp_timer_get_time() / 1000; }
+String segundos(uint64_t ms) { return String((unsigned long)(ms / 1000)); }
 
 // === Ethernet event handler ===
 void onEthEvent(arduino_event_id_t event) {
@@ -74,19 +83,39 @@ void onWiFiEvent(arduino_event_id_t event) {
 }
 
 // === Setup helpers ===
+void apagarPin(int pin) {
+  gpio_set_level((gpio_num_t)pin, 0);  // nivel bajo listo antes de volverlo salida
+  pinMode(pin, OUTPUT);
+  digitalWrite(pin, LOW);  // LOW = optoacoplador, transistor y bobina apagados
+}
+
+void terminarPulso(void* arg) {
+  digitalWrite(CANALES[(intptr_t)arg].pin, LOW);
+}
+
 void setupRelays() {
-  for (int i = 0; i < 3; i++) {
-    pinMode(GATE_PINS[i], OUTPUT);
-    digitalWrite(GATE_PINS[i], LOW);  // Idle = LOW (opto LED off, BJT off, coil off)
+  apagarPin(placa::PIN_RESERVA);
+  for (int i = 0; i < NUM_CANALES; i++) apagarPin(CANALES[i].pin);
+}
+
+void setupTemporizadores() {
+  for (int i = 0; i < NUM_CANALES; i++) {
+    esp_timer_create_args_t args = {};
+    args.callback = terminarPulso;
+    args.arg = (void*)(intptr_t)i;
+    args.name = CANALES[i].nombre;
+    if (esp_timer_create(&args, &temporizador[i]) != ESP_OK) {
+      temporizador[i] = nullptr;  // sin temporizador el canal no se activa
+      log_e("Gate %s: no se pudo crear el temporizador", CANALES[i].nombre);
+    }
   }
 }
 
 void setupEthernet() {
   WiFi.onEvent(onEthEvent);
-  // W5500 via SPI on ESP32 (Arduino ESP32 core 2.0.5+)
-  SPI.begin(PIN_SPI_SCK, PIN_SPI_MISO, PIN_SPI_MOSI, PIN_ETH_CS);
-  if (!ETH.begin(ETH_PHY_W5500, 1, PIN_ETH_CS, PIN_ETH_INT, PIN_ETH_RST,
-                 SPI3_HOST, 14000000, PIN_SPI_SCK, PIN_SPI_MISO, PIN_SPI_MOSI)) {
+  // La frecuencia (MHz) va al final, después de los pines
+  if (!ETH.begin(ETH_PHY_W5500, 1, placa::ETH_CS, placa::ETH_INT, placa::ETH_RST,
+                 SPI3_HOST, placa::SPI_SCK, placa::SPI_MISO, placa::SPI_MOSI, 14)) {
     log_e("ETH.begin() failed!");
     return;
   }
@@ -119,19 +148,27 @@ bool checkAuth(AsyncWebServerRequest* request) {
 }
 
 // === Gate activation ===
-bool activateGate(int idx) {
-  if (idx < 0 || idx >= 3) return false;
-  unsigned long now = millis();
-  if (now - lastRelayActivation[idx] < RELAY_COOLDOWN_MS) {
-    log_w("Gate %s: cooldown active (%lums ago)", GATE_NAMES[idx], now - lastRelayActivation[idx]);
-    return false;
+// Enciende el relevador y regresa de inmediato; lo apaga el temporizador, así que
+// el pulso no depende de loop() ni bloquea el servidor.
+enum class Resultado { OK, ESPERA, FALLA };
+
+Resultado activateGate(int idx) {
+  const placa::Canal& canal = CANALES[idx];
+  const uint64_t ahora = ahoraMs();
+  if (revisar(estado[idx], ahora, canal.pulsoMs, placa::ENFRIAMIENTO_MS) != Permiso::LIBRE) {
+    log_w("Gate %s: pulso activo o en espera", canal.nombre);
+    return Resultado::ESPERA;
   }
-  log_i("Activating gate: %s", GATE_NAMES[idx]);
-  digitalWrite(GATE_PINS[idx], HIGH);
-  delay(RELAY_PULSE_MS);
-  digitalWrite(GATE_PINS[idx], LOW);
-  lastRelayActivation[idx] = millis();
-  return true;
+  // Primero el temporizador: si no arranca, el relevador nunca se enciende
+  if (!temporizador[idx] || esp_timer_start_once(temporizador[idx], uint64_t(canal.pulsoMs) * 1000) != ESP_OK) {
+    log_e("Gate %s: falla del temporizador", canal.nombre);
+    return Resultado::FALLA;
+  }
+  digitalWrite(canal.pin, HIGH);
+  estado[idx].usado = true;
+  estado[idx].inicioMs = ahora;
+  log_i("Activating gate: %s (%lu ms)", canal.nombre, (unsigned long)canal.pulsoMs);
+  return Resultado::OK;
 }
 
 // === HTTP handlers ===
@@ -140,17 +177,23 @@ void handleGate(AsyncWebServerRequest* request, int idx) {
     request->send(401, "application/json", "{\"error\":\"unauthorized\"}");
     return;
   }
-  if (activateGate(idx)) {
-    String resp = "{\"status\":\"ok\",\"gate\":\"" + String(GATE_NAMES[idx]) + "\",\"uptime_s\":" + String((millis() - bootTime) / 1000) + "}";
-    request->send(200, "application/json", resp);
-  } else {
-    request->send(429, "application/json", "{\"error\":\"cooldown\"}");
+  switch (activateGate(idx)) {
+    case Resultado::OK:
+      request->send(200, "application/json",
+                    "{\"status\":\"ok\",\"gate\":\"" + String(CANALES[idx].nombre) + "\",\"uptime_s\":" + segundos(ahoraMs()) + "}");
+      break;
+    case Resultado::ESPERA:
+      request->send(429, "application/json", "{\"error\":\"cooldown\"}");
+      break;
+    case Resultado::FALLA:
+      request->send(500, "application/json", "{\"error\":\"timer\"}");
+      break;
   }
 }
 
 void handleStatus(AsyncWebServerRequest* request) {
   String json = "{";
-  json += "\"uptime_s\":" + String((millis() - bootTime) / 1000) + ",";
+  json += "\"uptime_s\":" + segundos(ahoraMs()) + ",";
   json += "\"eth\":" + String(ethConnected ? "true" : "false") + ",";
   json += "\"wifi\":" + String(wifiConnected ? "true" : "false") + ",";
   json += "\"ip\":\"" + (ethConnected ? ETH.localIP().toString() : (wifiConnected ? WiFi.localIP().toString() : String("none"))) + "\",";
@@ -158,9 +201,9 @@ void handleStatus(AsyncWebServerRequest* request) {
   json += "\"heap_free\":" + String(ESP.getFreeHeap()) + ",";
   json += "\"rssi\":" + String(WiFi.RSSI()) + ",";
   json += "\"last_activations\":{";
-  for (int i = 0; i < 3; i++) {
-    json += "\"" + String(GATE_NAMES[i]) + "\":" + String(lastRelayActivation[i] / 1000);
-    if (i < 2) json += ",";
+  for (int i = 0; i < NUM_CANALES; i++) {
+    if (i) json += ",";
+    json += "\"" + String(CANALES[i].nombre) + "\":" + segundos(estado[i].inicioMs);
   }
   json += "}}";
   request->send(200, "application/json", json);
@@ -177,13 +220,14 @@ void handleRestart(AsyncWebServerRequest* request) {
 }
 
 void setupHttpServer() {
-  server.on("/api/gate/entrada",  HTTP_POST, [](AsyncWebServerRequest* r){ handleGate(r, 0); });
-  server.on("/api/gate/salida",   HTTP_POST, [](AsyncWebServerRequest* r){ handleGate(r, 1); });
-  server.on("/api/gate/peatonal", HTTP_POST, [](AsyncWebServerRequest* r){ handleGate(r, 2); });
+  for (int i = 0; i < NUM_CANALES; i++) {
+    server.on((String("/api/gate/") + CANALES[i].nombre).c_str(), HTTP_POST,
+              [i](AsyncWebServerRequest* r){ handleGate(r, i); });
+  }
   server.on("/api/status",        HTTP_GET,  handleStatus);
   server.on("/api/restart",       HTTP_POST, handleRestart);
   server.on("/",                  HTTP_GET, [](AsyncWebServerRequest* r){
-    r->send(200, "text/plain", "portero-bot V2 - see /api/status");
+    r->send(200, "text/plain", "portero-bot V3 - see /api/status");
   });
   // OTA mounted on /update
   ElegantOTA.begin(&server, OTA_USERNAME, OTA_PASSWORD);
@@ -203,26 +247,40 @@ void sendHealthcheck() {
   http.end();
 }
 
+// En su propia tarea: la consulta puede tardar más que los 5 s del watchdog de loop()
+void tareaHealthcheck(void*) {
+  for (;;) {
+    vTaskDelay(pdMS_TO_TICKS(HEALTHCHECK_PERIOD_MS));
+    sendHealthcheck();
+  }
+}
+
 // === Watchdog ===
 void setupWatchdog() {
-  esp_task_wdt_init(WATCHDOG_TIMEOUT_S, true);
+  // Arduino 3.x ya lo inicia: aquí solo se ajusta
+  esp_task_wdt_config_t cfg = {};
+  cfg.timeout_ms = placa::WATCHDOG_MS;
+  cfg.idle_core_mask = 1 << 0;
+  cfg.trigger_panic = true;
+  if (esp_task_wdt_reconfigure(&cfg) != ESP_OK) esp_task_wdt_init(&cfg);
   esp_task_wdt_add(NULL);
 }
 
 // === Main ===
 void setup() {
+  setupRelays();  // antes que nada: relevadores apagados
   Serial.begin(115200);
   delay(100);
-  log_i("=== portero-bot V2 booting ===");
+  log_i("=== portero-bot V3 booting ===");
   log_i("Firmware: %s %s", __DATE__, __TIME__);
   log_i("Chip: %s rev %d, %d MHz", ESP.getChipModel(), ESP.getChipRevision(), getCpuFrequencyMhz());
 
-  bootTime = millis();
-  setupRelays();
+  setupTemporizadores();
   setupEthernet();
   setupWiFi();
   setupHttpServer();
   setupWatchdog();
+  if (HEALTHCHECK_ENABLED) xTaskCreatePinnedToCore(tareaHealthcheck, "healthcheck", 8192, NULL, 1, NULL, 1);
 
   log_i("=== Boot complete ===");
 }
@@ -230,12 +288,6 @@ void setup() {
 void loop() {
   esp_task_wdt_reset();  // Pet the watchdog
   ElegantOTA.loop();
-
-  // Periodic healthcheck ping
-  if (millis() - lastHealthcheck > HEALTHCHECK_PERIOD_MS) {
-    sendHealthcheck();
-    lastHealthcheck = millis();
-  }
 
   delay(100);
 }

@@ -1,6 +1,10 @@
-# portero-bot V2 firmware
+# portero-bot V3 firmware
 
-Firmware ESP32 para hardware V2 (PCB custom con W5500 Ethernet + 3 relés).
+Firmware ESP32 para la placa V3 (W5500 Ethernet + 3 portones + un relevador de reserva).
+
+🔴 **Sin probar en hardware.** Que compile no demuestra que funcionen Ethernet, OTA ni los relevadores.
+
+Usa Arduino 3.x (plataforma pioarduino, versión fija en `platformio.ini`): el 2.x no maneja el W5500 con `ETH.begin()`.
 
 ## Setup primera vez
 
@@ -9,6 +13,7 @@ Firmware ESP32 para hardware V2 (PCB custom con W5500 Ethernet + 3 relés).
    pip install platformio
    ```
    O instalar extensión PlatformIO en VSCode.
+   En Windows, compilar desde **PowerShell**: el instalador de herramientas de Espressif rechaza Git Bash.
 
 2. **Crear `include/config.h`** copiando `config.example.h`:
    ```
@@ -31,7 +36,6 @@ Firmware ESP32 para hardware V2 (PCB custom con W5500 Ethernet + 3 relés).
 
 5. **Después flash via OTA** (sin desconectar):
    - Web UI: http://192.168.1.50/update
-   - O CLI: `pio run --target upload --upload-protocol espota --upload-port 192.168.1.50`
 
 ## API HTTP
 
@@ -45,6 +49,10 @@ Todos los `POST` requieren header `Authorization: Bearer <API_TOKEN>`.
 | GET  | `/api/status` | Healthcheck JSON (uptime, IP, heap, rssi) |
 | POST | `/api/restart` | Reset suave del ESP32 |
 | GET  | `/update` | UI web OTA (basic auth) |
+
+La respuesta llega al **iniciar** el pulso, no al terminarlo. Códigos: 200 activado, 401 sin token,
+429 pulso activo o en espera (4 s en total los vehiculares, 7 s el peatonal), 500 falla del temporizador.
+`last_activations` da el segundo de encendido en que empezó el último pulso (0 = ninguno).
 
 ### Ejemplo curl
 
@@ -63,17 +71,19 @@ curl http://192.168.1.50/api/status
 - **Task Watchdog** (5s) → reset si firmware hang
 - **Ethernet primary + WiFi fallback** automático
 - **Static IP** (no depende DHCP)
-- **Cooldown 2s** entre activaciones del mismo relé (evita re-trigger accidental)
-- **Pulse 500ms** simula presión de botón
-- **OTA con rollback** (AsyncElegantOTA)
+- **Pulso por canal**: 2 s entrada y salida, 5 s peatonal. Lo apaga un temporizador propio, no `loop()`
+- **Espera de 2 s** después de terminar el pulso; mientras tanto la API responde 429
+- **K4 (reserva)**: apagado al arrancar y sin ruta en la API
+- **OTA** por navegador (ElegantOTA, dos espacios de programa)
 - **Healthchecks.io ping** cada 60s para detectar offline
 
-## Hardware pin map (NO modificar)
+## Hardware pin map (NO modificar; está en `include/placa_v3.h`)
 
 ```
 GPIO 32 → RELAY1 (entrada)
 GPIO 33 → RELAY2 (salida)
 GPIO 25 → RELAY3 (peatonal)
+GPIO 13 → RELAY4 (reserva, máx. 24 V)
 GPIO 5  → ETH_CS (W5500)
 GPIO 18 → SPI_SCK
 GPIO 19 → SPI_MISO

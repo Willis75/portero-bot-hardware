@@ -53,8 +53,17 @@ C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C
 - La excepción del ERC depende de la posición de U3 y U4 en la hoja: si el dibujo cambia, `32_check_v3.py` la marcará.
 
 ## Piezas contra huella (2026-12-23, dibujos del fabricante leídos)
-- **PS1:** MORNSUN K7805-2000R3 = **C970791** (JLCPCB: 1330 disponibles, 3.70 USD el 2026-12-23). 1 Vin, 2 GND, 3 +Vo; paso 2.54, barreno 1.2, cuerpo 11.5 × 9.0
+- **PS1:** YLPTEC K7805-2000R3 = **C18212380** (679 disponibles, 3.08 USD el 2026-12-23), mismas cotas y patas que la MORNSUN C970791, que JLCPCB retiró de su ensamble. 1 Vin, 2 GND, 3 +Vo; paso 2.54, barreno 1.2, cuerpo 11.5 × 9.0
   centrado en el pin 2, fila de patas a 2.15 mm del borde cercano. La huella R-78B-2.0 coincide (2.0 y 8.5 de fondo): el cuerpo real sale 0.15 y 0.35 mm más, sin choques.
 - **Borneras KF301-5.0:** paso 5.0, pata Ø1.0 (barreno pedido 1.2, huella 1.3), fondo 7.6: 3.6 mm al frente (entrada de cable) y 4.0 atrás. La huella MX126 (3.8 y 4.0) sirve.
 - **HR911105A:** pines y LED iguales a los de V3 (1 TD+, 2 TD−, 3 RD+, 4 y 5 tomas centrales, 6 RD−, 12 ánodo y 11 cátodo del amarillo); cotas 21.30 × 16.04, 10.90, 3.05 y 4.90 iguales a la huella.
 - Esto reemplaza lo marcado arriba como «sin verificar» para estas tres piezas.
+- **J1:** XKB DC-005-5A-2.0 = **C381116**, 5 A; 24 V según JLCPCB y 57 V según su dibujo (se toma 24 V). Reemplaza a C431533 (12 V, 0.5 A). Ranuras del dibujo a 5.9, 3.0 y 4.7 mm
+  contra 6.0, 3.0 y 4.7 de la huella; ranura pedida 1.0 × 3.5 contra 1.0 × 3.0, con pata de 2.5 ± 0.15: entra.
+- **C16, C17, C20, C21:** HRE CGA1210X5R107M160RT = **C6120014**, 100 µF 16 V X5R 1210 (la C2840614 no tenía existencias).
+- **U3:** C84681 tiene existencias, pero JLCPCB pone solo la C7464026: elegirla a mano cada vez que se suba el BOM. **J3** se palomea a mano (pieza «difícil», posible cargo extra).
+
+## Antes de pedir en JLCPCB (visto en su vista previa, 2026-12-23)
+- **Giros del CPL por corregir:** U1 (antena sale a la izquierda, va arriba), U3, U4, J7 e ISO1–ISO4. Falta revisar la pata 1 de las demás (Q, U2, Y1, LED, diodos, K).
+- **Rieles:** el ensamble Standard agrega dos de 5 mm (110 × 100). Si quedan a izquierda y derecha, J1, J2 y J3 sobresalen (J3 1.28 mm) y chocan con el riel: confirmar de qué lado van.
+- U1 y C26 obligan a ensamble Standard.

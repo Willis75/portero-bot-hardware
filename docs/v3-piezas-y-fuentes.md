@@ -1,0 +1,43 @@
+# V3 — piezas, pines y de dónde sale cada dato
+
+Investigado el 2026-12-23. «Leído» = visto en la hoja de datos o en la ficha de JLCPCB; «KiCad» = solo símbolo oficial de KiCad 10.
+
+## Fallas de la V2 encontradas en esta revisión (además de los relevadores)
+- **F1:** C315895 es Littelfuse 1206L150/**12**SLYR, máx. **12 V** (leído). La entrada admite hasta 24 V. No es el 0ZCC0150BF2C rotulado.
+- **CH340C a 5 V:** su TXD entrega nivel de 5 V al RX del ESP32 (3.3 V). V3 estaba sin conectar. En V3: VCC y V3 a 3V3 (hoja CH340, modo 3.3 V).
+- **Cristal:** NX3225GA CL = **8 pF** (leído) con capacitores de 22 pF. En V3: 10 pF (C1634).
+- **W5500:** faltaban 49.9 Ω ×4, 6.8 nF ×2 en RX, 10 Ω + 22 nF en TCT, 10 nF en RCT, 1 MΩ del cristal y ferrita 3V3A. Fuente: WIZnet `w5500_sch_v110_use_mag_.pdf`.
+- **SW1/SW2:** C318884 es XKB TS-1187A-B-A-B de 5.1 mm (leído), no KH-6X6X5H-STM. Huella: `SW_Push_1P1T_XKB_TS-1187A`.
+- **VBUS** del USB estaba unido directo al riel de 5 V.
+
+## Pines
+| Pieza | Pines | Fuente |
+|---|---|---|
+| ESP32-WROOM-32E | IO13 = 16, IO32 = 8, IO33 = 9, IO25 = 10, IO26 = 11, IO27 = 12 | Leído (Espressif) |
+| W5500 | 1 TXN, 2 TXP, 5 RXN, 6 RXP, 25 LINKLED, 27 ACTLED, 30 XI, 31 XO | Leído (WIZnet) |
+| HR911105A | 1 TD+, 2 TD−, 3 RD+, 4 TCT, 5 RCT, 6 RD−, 7 NC | KiCad. La hoja del HR911103A NO aplica: numera distinto |
+| SRD-05VDC-SL-C | 1 COM, 2 y 5 bobina, 3 NO, 4 NC | KiCad |
+| CH340C | 1 GND, 2 TXD, 3 RXD, 4 V3, 5 UD+, 6 UD−, 16 VCC | KiCad |
+| TLV1117LV33 | 1 GND, 2 y aleta OUT, 3 IN; entrada máx. 5.5 V (6 V absoluto) | Leído (TI) |
+
+## Códigos leídos en JLCPCB
+C23185 49.9 Ω · C22859 10 Ω · C21122 22 nF · C1631 6.8 nF · C22935 1 MΩ · C15850 10 µF 25 V 0805 · C14709 ferrita BLM18PG121SN1D ·
+C23138 330 Ω · C21190 1 kΩ · C1634 10 pF · C57112 10 nF · C19666 4.7 µF · C13585 10 µF 50 V 1206 · C2286 LED rojo · C15578 TLV1117LV33DCYR ·
+C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C148223 SMAJ24CA (recorta a 38.9 V)
+
+## Decisiones de circuito V3 (aprobadas en lo general por Wumniam el 2026-12-23)
+- **PS1:** MORNSUN **K7805-2000R3**, 8–36 V → 5 V 2 A, SIP-3 (1 Vin, 2 GND, 3 +Vo), 11.5 × 9 × 17.5 mm; pide 22 µF/50 V a la entrada y 22 µF a la salida,
+  más electrolítico si Vin > 30 V (leído en su hoja). Sin código LCSC confirmado: C427901 (AIPULNION, 7–18 V) **no sirve** y C2931187 (DEXU) es otro diseño, hoja sin leer.
+- **U4:** TLV1117LV33 en vez de AMS1117: es estable con cerámicos. Se alimenta por diodos desde los 5 V del módulo **o** desde el USB
+  (red `LDO_IN`, SS34 en cada uno). Con solo USB funciona la lógica, NO los relevadores, y nada regresa corriente a la PC.
+- **F1:** SMD1812P110TF/33, **C495358**, 1.1 A, 33 V, huella 1812 (dato de búsqueda en LCSC/JLCPCB).
+- **Entrada:** 2 × C13585 (10 µF 50 V) + electrolítico 100 µF 50 V D8×10.2 **C72480** (dato de búsqueda) para amortiguar el enchufado.
+  El SMAJ24CA recorta a 38.9 V y el módulo admite 36 V: margen corto en transitorios fuertes.
+- **Relevadores:** LED del optoacoplador con 330 Ω (6 mA) en vez de 1 kΩ, porque la ficha del PC817C se contradice en CTR (100 % o 200 % mín.).
+  LED indicador de 1 kΩ en paralelo con cada bobina. K4 en GPIO13 (pad 16), bornera J8 de 3: COM, NO, NC. Solo ≤ 24 V.
+- **LED del RJ45:** 330 Ω a LINKLED y ACTLED; polaridad de los pines 9–12 del HR911105A **sin verificar**.
+
+## Trampas del generador
+- `scripts/30_gen_schematic.py` escribe sobre `portero-bot-v2.kicad_sch`: usar script y nombre V3 aparte.
+- Descarta en silencio las referencias que falten en `master.json`. Partir de las redes de la PLACA, no de `data/`.
+- El ERC con símbolos «caja» casi no prueba nada: comparar `kicad-cli sch export netlist` contra la tabla pad–red prevista.

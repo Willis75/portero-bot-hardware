@@ -43,3 +43,11 @@ C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C
 - V3: `scripts/31_gen_schematic_v3.py` (circuito) y `scripts/32_check_v3.py` (comprobación por función, escrita aparte). El 30 es solo de la V2 y escribe sobre `portero-bot-v2.kicad_sch`.
 - Descarta en silencio las referencias que falten en `master.json`. Partir de las redes de la PLACA, no de `data/`.
 - El ERC con símbolos «caja» casi no prueba nada: comparar `kicad-cli sch export netlist` contra la tabla pad–red prevista.
+
+## Segunda revisión (2026-12-23)
+- **D3–D6:** C8598 es B5819W en **SOD-123** (leído en JLCPCB); la V2 usaba huella SOD-323. Corregido en V3.
+- **RCT (J2.5):** visto ampliado en la referencia WIZnet: va al nodo 49.9 Ω + 49.9 Ω + 10 nF, como está en V3. TCT va a 10 Ω + 22 nF.
+- **GPIO13:** visto en la tabla IO_MUX: al reiniciar oe=0, ie=0; después oe=0, ie=1, pull-down.
+- Leídos en JLCPCB/LCSC y correctos: C2289, C14663, C15849, C22865, C124378, C84681, C32843, C495358, C72480, C474881.
+- **Sin verificar:** código de compra de PS1; hoja del fabricante del HR911105A; huella MX126 contra bornera KF301; huella R-78B-2.0 contra K7805-2000R3; existencias.
+- La excepción del ERC depende de la posición de U3 y U4 en la hoja: si el dibujo cambia, `32_check_v3.py` la marcará.

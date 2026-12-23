@@ -111,7 +111,7 @@ for n, nombre, j, ro, rc, d, led, rl in CANALES:
     add(f"ISO{n}", "Isolator:PC817", "PC817C", "Package_DIP:DIP-4_W7.62mm", "C3025068", p1=p + "OPTO_A", p2="GND", p3=p + "BASE", p4=p + "OPTO_C")
     R(rc, "330", "C23138", p + "OPTO_C", "5V")
     add(f"Q{n}", "Transistor_BJT:Q_NPN_EBC", "S8050", "Package_TO_SOT_THT:TO-92_Inline", "C8327", p1="GND", p2=p + "BASE", p3=p + "COIL")
-    add(d, "Device:D_Schottky", "1N5819WS", "Diode_SMD:D_SOD-323", "C8598", p1="5V", p2=p + "COIL")
+    add(d, "Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123", "C8598", p1="5V", p2=p + "COIL")
     R(rl, "1k", "C21190", "5V", p + "LED_A")
     add(led, "Device:LED", "KT-0603R", L6, "C2286", p1=p + "COIL", p2=p + "LED_A")
     add(f"K{n}", "Relay:SANYOU_SRD_Form_C", "SRD-05VDC-SL-C", "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C", "C35449",

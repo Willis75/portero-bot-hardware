@@ -45,7 +45,7 @@ def limpiar_dsn(ruta):
     print("tramos unidos:", len(out))
 def coser(b, paso=5.0):
     """Vias GND de cosido donde ambos planos tienen cobre y nada ajeno estorba."""
-    F, B = pcbnew.F_Cu, pcbnew.B_Cu; zs = {z.GetLayer(): z.GetFilledPolysList(z.GetLayer()) for z in b.Zones() if not z.GetIsRuleArea()}
+    F, B = pcbnew.F_Cu, pcbnew.B_Cu; zs = {z.GetLayer(): z.GetFilledPolysList(z.GetLayer()) for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "GND"}
     cosas = [(p.GetEffectiveShape(F), None) for f in b.GetFootprints() for p in f.Pads()]
     cosas += [(t.GetEffectiveShape(), None) for t in b.GetTracks() if t.GetNetname() != "GND" or t.GetClass() == "PCB_VIA"]
     n = 0; y = 1.5
@@ -68,4 +68,5 @@ if __name__ == "__main__":
         desp = {(t.GetNetname(), t.GetLayer(), min((t.GetStart().x,t.GetStart().y),(t.GetEnd().x,t.GetEnd().y)), max((t.GetStart().x,t.GetStart().y),(t.GetEnd().x,t.GetEnd().y))): t for t in b.GetTracks()}
         print("pistas", len(b.GetTracks()), "bloqueadas antes/despues", len(antes), len(firma(b)), "IGUALES" if antes == firma(b) else "DISTINTAS")
         for lay in (pcbnew.F_Cu, pcbnew.B_Cu): zona(b, "GND", lay, PLANO)
+        z = zona(b, "3V3", pcbnew.F_Cu, [(78.6, 69.4), (85.4, 69.4), (85.4, 81.3), (78.6, 81.3)]); z.SetAssignedPriority(1); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)   # disipador de U4
         pcbnew.ZONE_FILLER(b).Fill(b.Zones()); coser(b); pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard(sys.argv[4], b)

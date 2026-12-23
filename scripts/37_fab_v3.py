@@ -13,7 +13,7 @@ for f in b.GetFootprints():
     r = f.GetReference()
     if r.startswith("MH"): continue
     c = f.GetField("LCSC").GetText(); assert c, r
-    g[c, f.GetValue() if r[0] not in "JK" or r[1:] in "1237" else "bornera KF301" if r[0] == "J" else f.GetValue(), f.GetFPID().GetUniStringLibItemName()].append(r)
+    g[c, "TS-1187A" if r.startswith("SW") else f.GetValue() if r[0] not in "JK" or r[1:] in "1237" else "bornera KF301" if r[0] == "J" else f.GetValue(), f.GetFPID().GetUniStringLibItemName()].append(r)
     xs = [p.GetPosition() for p in f.Pads()]; q = pcbnew.VECTOR2I((min(p.x for p in xs)+max(p.x for p in xs))//2, (min(p.y for p in xs)+max(p.y for p in xs))//2)
     pos.append([r, f"{pcbnew.ToMM(q.x):.3f}mm", f"{-pcbnew.ToMM(q.y):.3f}mm", "Top", f"{f.GetOrientationDegrees() % 360:.0f}"])
 with open(os.path.join(O, "portero-bot-v3-BOM.csv"), "w", newline="", encoding="utf-8") as h:

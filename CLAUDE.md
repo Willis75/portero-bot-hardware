@@ -64,7 +64,11 @@ expanden a todos sus pads.
   (`RELAY` en `scripts/30_gen_schematic.py` dice otra cosa). Además: MP2307 con pines 6/7 a la entrada, sin plano de
   tierra, inductores y cristal lejos de sus chips.
 - **V3 en curso** (rama `v3-4-relevadores`): esquemático listo en `kicad/portero-bot-v3.kicad_sch`; se edita en `scripts/31_gen_schematic_v3.py`,
-  nunca a mano, y se comprueba con `scripts/32_check_v3.py`. Piezas y fuentes: `docs/v3-piezas-y-fuentes.md`. Falta placa, firmware y archivos de fabricación.
+  nunca a mano, y se comprueba con `scripts/32_check_v3.py`. Piezas y fuentes: `docs/v3-piezas-y-fuentes.md`. Placa 100 × 100 mm, 2 capas, ruteada en
+  `kicad/portero-bot-v3.kicad_pcb`: tampoco se edita a mano, sale de `scripts/33_` (colocación y pistas críticas), `34_` (ruteo y planos), `35_` (serigrafía).
+  Regenerar y comprobar: `scripts/v3_placa.sh CARPETA_TEMPORAL [rutear]`; `36_check_board_v3.py` mide lo que el DRC no ve (antena, bordes, tornillos, troncales).
+  Avisos de DRC esperados, 3: 2 de serigrafía de J1 al borde y la huella de U1 (vías térmicas a 0.3 mm en vez de 0.2).
+  Regla de 3 mm entre contactos y lógica: `portero-bot-v3.kicad_dru`. Falta: firmware y archivos de fabricación.
 
 - Hecho: ruteo, DRC (0 errores), Gerbers/BOM/CPL (`JLCPCB-UPLOAD/`); firmware ESP32 (HTTP API + OTA +
   Ethernet/WiFi) en `firmware/src/main.cpp`.

@@ -23,7 +23,7 @@ PLANO = [(g.XC, .5), (99.5, .5), (99.5, 99.5), (g.XC, 99.5)]
 def limpiar_dsn(ruta):
     """freerouting 2.2.4 cae en recursion infinita al unir tramos fijos: se le entregan ya unidos. Tambien corrige la separacion smd_smd."""
     import re
-    t = open(ruta, encoding="utf8").read().replace("(clearance 45 (type smd_smd))", "(clearance 150 (type smd_smd))")
+    t = open(ruta, encoding="utf8").read().replace("(clearance 45 (type smd_smd))", "(clearance 150 (type smd_smd))").replace("(clearance 150", "(clearance 155")
     pat = re.compile(r"\n    \(wire \(path (\S+) (\S+)\s+([-\d.\s]+)\)\(net ([^)]+)\)\(type (\w+)\)\)")
     seg = {}
     for lay, w, pts, net, ty in pat.findall(t):
@@ -43,7 +43,7 @@ def limpiar_dsn(ruta):
     t = re.sub(r"\(net GND\s*\(pins [^)]*\)\s*\)", "(net GND)", t)      # la tierra va por vias propias y planos
     t = pat.sub("", t); i = t.index("(wiring") + len("(wiring"); open(ruta, "w", encoding="utf8").write(t[:i] + "".join(out) + t[i:])
     print("tramos unidos:", len(out))
-def coser(b, paso=5.0):
+def coser(b, paso=3.5):
     """Vias GND de cosido donde ambos planos tienen cobre y nada ajeno estorba."""
     F, B = pcbnew.F_Cu, pcbnew.B_Cu; zs = {z.GetLayer(): z.GetFilledPolysList(z.GetLayer()) for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "GND"}
     cosas = [(p.GetEffectiveShape(F), None) for f in b.GetFootprints() for p in f.Pads()]
@@ -52,7 +52,7 @@ def coser(b, paso=5.0):
     while y < 99:
         x = g.XC + 1
         while x < 99:
-            q = V(x, y); ok = not (41 < x < 90 and y < 10.4) and all(z.Contains(q, -1, FM(.3)) for z in zs.values())
+            q = V(x, y); ok = not (41 < x < 90 and y < 7.4) and all(z.Contains(q, -1, FM(.3)) for z in zs.values())
             if ok and not any(sh.Collide(pcbnew.SEG(q, q), FM(.3 + .3)) for sh, _ in cosas):
                 v = pcbnew.PCB_VIA(b); v.SetPosition(q); v.SetWidth(FM(.6)); v.SetDrill(FM(.3)); v.SetNet(b.FindNet("GND")); b.Add(v); n += 1
             x += paso

@@ -1,0 +1,2168 @@
+(edif "Portero Bot PCB V2"
+    (edifVersion 2 0 0)
+    (edifLevel 0)
+    (keywordMap (keywordLevel 0))
+    (status
+        (written
+            (timestamp 2026 06 03 19 08 45.720)
+            (program "Flux" (version "1.0"))
+            (author "Flux")
+        )
+    )
+    (library FluxLibrary
+        (edifLevel 0)
+        (technology (numberDefinition))
+        (cell "Net Portal"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port P1 (direction inout))
+                )
+            )
+        )
+        (cell "KH-6X6X5H-STM"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port 3 (direction inout))
+                (port 2 (direction inout))
+                (port 4 (direction inout))
+                (port 1 (direction inout))
+                )
+            )
+        )
+        (cell "Generic Resistor"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port P2 (direction inout))
+                (port P1 (direction inout))
+                )
+            )
+        )
+        (cell "NX3225GA-25MHZ-STD-CRG-2"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port 1 (direction inout))
+                (port GND (direction inout))
+                (port 3 (direction inout))
+                (port GND (direction inout))
+                )
+            )
+        )
+        (cell Ground
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port GND (direction inout))
+                )
+            )
+        )
+        (cell "No Connect"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port "9201aa3c-1b67-467a-b9c3-91b2ad883cd9" (direction inout))
+                )
+            )
+        )
+        (cell "SS34-E3/57T"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port A (direction inout))
+                (port K (direction inout))
+                )
+            )
+        )
+        (cell "Generic Capacitor"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port P1 (direction inout))
+                (port P2 (direction inout))
+                )
+            )
+        )
+        (cell 2N2222A
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port C (direction inout))
+                (port B (direction inout))
+                (port E (direction inout))
+                )
+            )
+        )
+        (cell W5500
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port AVDD (direction inout))
+                (port EXRES1 (direction inout))
+                (port "XI/CLKIN" (direction inout))
+                (port NC (direction inout))
+                (port AGND (direction inout))
+                (port "~INT" (direction inout))
+                (port AVDD (direction inout))
+                (port DNC (direction inout))
+                (port AGND (direction inout))
+                (port RXN (direction inout))
+                (port RSVD (direction inout))
+                (port RSVD (direction inout))
+                (port TXN (direction inout))
+                (port NC (direction inout))
+                (port ACTLED (direction inout))
+                (port AGND (direction inout))
+                (port RSVD (direction inout))
+                (port AVDD (direction inout))
+                (port AGND (direction inout))
+                (port RSVD (direction inout))
+                (port VBG (direction inout))
+                (port NC (direction inout))
+                (port PMODE1 (direction inout))
+                (port AGND (direction inout))
+                (port "~SCS" (direction inout))
+                (port MOSI (direction inout))
+                (port RXP (direction inout))
+                (port GND (direction inout))
+                (port "~RST" (direction inout))
+                (port RSVD (direction inout))
+                (port DUPLED (direction inout))
+                (port AVDD (direction inout))
+                (port TOCAP (direction inout))
+                (port 1V2O (direction inout))
+                (port AVDD (direction inout))
+                (port VDD (direction inout))
+                (port LINKLED (direction inout))
+                (port AVDD (direction inout))
+                (port RSVD (direction inout))
+                (port NC (direction inout))
+                (port PMODE0 (direction inout))
+                (port TXP (direction inout))
+                (port PMODE2 (direction inout))
+                (port SPDLED (direction inout))
+                (port AGND (direction inout))
+                (port SCLK (direction inout))
+                (port XO (direction inout))
+                (port MISO (direction inout))
+                )
+            )
+        )
+        (cell DC005
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port 2 (direction inout))
+                (port 3 (direction inout))
+                (port 1 (direction inout))
+                )
+            )
+        )
+        (cell "1N4148WS-7-F"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port K (direction inout))
+                (port A (direction inout))
+                )
+            )
+        )
+        (cell "MP2307DN-HW-LF-Z"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port SW (direction inout))
+                (port GND (direction inout))
+                (port FB (direction inout))
+                (port EN (direction inout))
+                (port IN (direction inout))
+                (port COMP (direction inout))
+                (port BS (direction inout))
+                (port EPAD (direction inout))
+                (port SS (direction inout))
+                )
+            )
+        )
+        (cell 0603GBD0790S01
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port A (direction inout))
+                (port K (direction inout))
+                )
+            )
+        )
+        (cell PC817X1CSP9F
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port COLLECTOR (direction inout))
+                (port CATHODE (direction inout))
+                (port EMITTER (direction inout))
+                (port ANODE (direction inout))
+                )
+            )
+        )
+        (cell "LTST-C190KSKT"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port A (direction inout))
+                (port K (direction inout))
+                )
+            )
+        )
+        (cell "KT-0603R"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port K (direction inout))
+                (port A (direction inout))
+                )
+            )
+        )
+        (cell "Pin Header 01x04 2.54mm Vertical"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port Pin_4 (direction inout))
+                (port Pin_3 (direction inout))
+                (port Pin_2 (direction inout))
+                (port Pin_1 (direction inout))
+                )
+            )
+        )
+        (cell "Generic Inductor"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port P2 (direction inout))
+                (port P1 (direction inout))
+                )
+            )
+        )
+        (cell CH340C
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port TXD (direction inout))
+                (port "~CTS" (direction inout))
+                (port NC (direction inout))
+                (port "~RTS" (direction inout))
+                (port V3 (direction inout))
+                (port "~DSR" (direction inout))
+                (port R232 (direction inout))
+                (port VCC (direction inout))
+                (port "UD-" (direction inout))
+                (port NC (direction inout))
+                (port "~RI" (direction inout))
+                (port "~DTR" (direction inout))
+                (port GND (direction inout))
+                (port "UD+" (direction inout))
+                (port RXD (direction inout))
+                (port "~DCD" (direction inout))
+                )
+            )
+        )
+        (cell "SRD-05VDC-SL-C"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port A2 (direction inout))
+                (port COM (direction inout))
+                (port NC (direction inout))
+                (port A1 (direction inout))
+                (port NO (direction inout))
+                )
+            )
+        )
+        (cell 0ZCC0150BF2C
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port P2 (direction inout))
+                (port P1 (direction inout))
+                )
+            )
+        )
+        (cell "KF301-2P"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port 2 (direction inout))
+                (port 1 (direction inout))
+                )
+            )
+        )
+        (cell "SMAJ24CA-TR"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port 1 (direction inout))
+                (port 2 (direction inout))
+                )
+            )
+        )
+        (cell HR911105A
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port "~" (direction inout))
+                (port "~" (direction inout))
+                (port "~" (direction inout))
+                (port "~" (direction inout))
+                (port "~" (direction inout))
+                (port "~" (direction inout))
+                (port SHIELD (direction inout))
+                (port "~" (direction inout))
+                (port "~" (direction inout))
+                (port "~" (direction inout))
+                (port "~" (direction inout))
+                (port SHIELD (direction inout))
+                (port "~" (direction inout))
+                )
+            )
+        )
+        (cell "ESP32-WROOM-32E-N16"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port 3V3 (direction inout))
+                (port EN (direction inout))
+                (port IO12 (direction inout))
+                (port IO34 (direction inout))
+                (port NC (direction inout))
+                (port NC (direction inout))
+                (port IO27 (direction inout))
+                (port IO17 (direction inout))
+                (port IO13 (direction inout))
+                (port IO32 (direction inout))
+                (port IO14 (direction inout))
+                (port IO16 (direction inout))
+                (port IO25 (direction inout))
+                (port GND (direction inout))
+                (port GND (direction inout))
+                (port IO0 (direction inout))
+                (port IO33 (direction inout))
+                (port GND (direction inout))
+                (port GND (direction inout))
+                (port NC (direction inout))
+                (port GND (direction inout))
+                (port GND (direction inout))
+                (port IO26 (direction inout))
+                (port SENSOR_VN (direction inout))
+                (port IO15 (direction inout))
+                (port IO2 (direction inout))
+                (port GND (direction inout))
+                (port IO5 (direction inout))
+                (port NC (direction inout))
+                (port IO19 (direction inout))
+                (port GND (direction inout))
+                (port GND (direction inout))
+                (port IO21 (direction inout))
+                (port SENSOR_VP (direction inout))
+                (port IO35 (direction inout))
+                (port NC (direction inout))
+                (port TXD0 (direction inout))
+                (port GND (direction inout))
+                (port GND (direction inout))
+                (port IO18 (direction inout))
+                (port GND (direction inout))
+                (port IO23 (direction inout))
+                (port NC (direction inout))
+                (port IO4 (direction inout))
+                (port NC (direction inout))
+                (port IO22 (direction inout))
+                (port RXD0 (direction inout))
+                )
+            )
+        )
+        (cell "USB Micro B"
+            (cellType generic)
+            (view schematic
+                (viewType schematic)
+                (interface
+                    (port S1 (direction inout))
+                (port S2 (direction inout))
+                (port S4 (direction inout))
+                (port "D-" (direction inout))
+                (port GND (direction inout))
+                (port ID (direction inout))
+                (port "D+" (direction inout))
+                (port S6 (direction inout))
+                (port VBUS (direction inout))
+                (port S5 (direction inout))
+                (port S3 (direction inout))
+                )
+            )
+        )
+    )
+    
+    (library Main
+            (edifLevel 0)
+            (technology (numberDefinition))
+            (cell "Portero Bot PCB V2_top"
+                (cellType generic)
+                (view schematic
+                    (viewType schematic)
+                    (interface)
+                    (contents
+                        (instance "K1 COM - J4 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance SW1
+                (viewRef schematic (cellRef "KH-6X6X5H-STM" (libraryRef FluxLibrary)))
+            )
+                        (instance "K3 NO - J6 2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO32 - R7 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "K1 NO - J4 2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R21
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q1 C - K1 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO1 EMITTER - Q1 B"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "R8 P2 - ISO2 ANODE"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance Y1
+                (viewRef schematic (cellRef "NX3225GA-25MHZ-STD-CRG-2" (libraryRef FluxLibrary)))
+            )
+                        (instance "K3 COM - J6 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 TOCAP - C4 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 EN - R1 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 SW - L2 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J2 SHIELD - U2 RSVD"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO0 - R2 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J3 S1 - J3 S2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "0eeef965-a00f-4d68-93a4-40b84cd49803"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 RXD0 - U3 TXD"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U3 GND - C11 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "C14 P2 - C15 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "1260d73b-a9d0-46c9-a7a8-3bf7f0ab70e5"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "R7 P2 - ISO1 ANODE"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "R13 P2 - LED1 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 1V2O - C5 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R11
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance D1
+                (viewRef schematic (cellRef "SS34-E3/57T" (libraryRef FluxLibrary)))
+            )
+                        (instance C23
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "194fc7bc-6109-465e-a5c3-6ec2524dbe07"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO27 - U2 ~RST"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 TXD0 - U3 RXD"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R5
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance Q1
+                (viewRef schematic (cellRef 2N2222A (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO5 - U2 ~SCS"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 SW - L2 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C11
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance U2
+                (viewRef schematic (cellRef W5500 (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO19 - U2 MISO"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO2 COLLECTOR - R20 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "C14 P2 - C15 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance R20
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 FB - R22 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO32 - R7 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO2 CATHODE - LED3 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "24d83e97-35d2-4c63-939d-964c1f15077e"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 3 - D2 2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "26e49f12-5497-478c-a6e7-fce4a61fe85f"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 3 - D2 2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO33 - R8 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 RXN - J2 ~"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q2 C - K2 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "2b6ad680-f707-4a3a-8f67-276ac35ca056"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "2c2bb20a-2d29-4ff6-893e-a87bc6c3097d"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 1 - D1 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO3 EMITTER - Q3 B"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 GND - U1 GND"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "30028696-7156-43dd-8c06-9158844b5462"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q2 C - K2 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R9
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 RXP - J2 ~"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO26 - U2 ~INT"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO32 - R7 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance J1
+                (viewRef schematic (cellRef DC005 (libraryRef FluxLibrary)))
+            )
+                        (instance R1
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "355bc428-9b81-4d7d-8cf1-677388b35458"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 GND - C3 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance SW2
+                (viewRef schematic (cellRef "KH-6X6X5H-STM" (libraryRef FluxLibrary)))
+            )
+                        (instance Q3
+                (viewRef schematic (cellRef 2N2222A (libraryRef FluxLibrary)))
+            )
+                        (instance R24
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "39a4dace-3503-45e1-9c6c-dd4ab2b90f26"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 BS - C23 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "3b2f21c9-a74b-429e-954f-dc50e1528618"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance C21
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U3 GND - C11 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance D3
+                (viewRef schematic (cellRef "1N4148WS-7-F" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 TXD0 - U3 RXD"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q3 C - K3 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q1 C - K1 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J3 S6 - J7 Pin_2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 FB - R22 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U3 UD- - J3 D-"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 XI/CLKIN - Y1 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 TOCAP - C4 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R7
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance U5
+                (viewRef schematic (cellRef "MP2307DN-HW-LF-Z" (libraryRef FluxLibrary)))
+            )
+                        (instance "R12 P2 - LED4 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 3 - D2 2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO25 - R9 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 GND - U5 EPAD"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "F1 P2 - U4 IN"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO18 - U2 SCLK"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO1 CATHODE - LED2 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 SW - C22 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R8
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO2 EMITTER - Q2 B"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R26
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO33 - R8 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 3 - D2 2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance C22
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "4fdbdf6e-aa8d-4973-88d8-f164044b75e8"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "509fc138-34c4-4933-98d2-4e765a9726ab"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "52cc49a5-95e7-4337-907d-58a4adf595bb"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO23 - U2 MOSI"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 EXRES1 - R3 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO3 CATHODE - LED4 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance C4
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO3 COLLECTOR - R21 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "K2 COM - J5 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance LED1
+                (viewRef schematic (cellRef 0603GBD0790S01 (libraryRef FluxLibrary)))
+            )
+                        (instance ISO3
+                (viewRef schematic (cellRef PC817X1CSP9F (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO33 - R8 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U3 UD+ - J3 D+"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "5abadc7b-8392-41b1-abd8-38709c163c3c"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 FB - R22 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO1 COLLECTOR - R19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "5d15cb3d-2096-42de-89eb-f52eeeb77aa9"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "D1 K - F1 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C3
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 1 - D1 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance D4
+                (viewRef schematic (cellRef "1N4148WS-7-F" (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 BS - C22 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO3 COLLECTOR - R21 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C5
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "K1 NO - J4 2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO25 - R9 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO1 COLLECTOR - R19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C7
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance C9
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance GND
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 TXD0 - U3 RXD"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "69187f8d-237f-4ba3-a25e-b35cc87bd79f"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance GND
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance LED5
+                (viewRef schematic (cellRef "LTST-C190KSKT" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO26 - U2 ~INT"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "6be39ffc-1dc5-44d1-aa71-f982457101c6"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 TXN - J2 ~"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J3 S6 - J7 Pin_2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 XO - Y1 3"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 EN - R1 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO23 - U2 MOSI"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 GND - U5 EPAD"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO3 EMITTER - Q3 B"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "70effc52-8013-47c6-bddb-7855569c0c66"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 BS - C23 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C14
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance LED3
+                (viewRef schematic (cellRef "KT-0603R" (libraryRef FluxLibrary)))
+            )
+                        (instance "J3 S3 - J3 S4"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 XI/CLKIN - Y1 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C1
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "76a2d0d2-27cf-4ea7-9608-3719be2ffa27"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance ISO1
+                (viewRef schematic (cellRef PC817X1CSP9F (libraryRef FluxLibrary)))
+            )
+                        (instance "SW1 2 - SW2 4"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance J7
+                (viewRef schematic (cellRef "Pin Header 01x04 2.54mm Vertical" (libraryRef FluxLibrary)))
+            )
+                        (instance "R9 P2 - ISO3 ANODE"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance LED4
+                (viewRef schematic (cellRef "KT-0603R" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 GND - U5 EPAD"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance L2
+                (viewRef schematic (cellRef "Generic Inductor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 TXN - J2 ~"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance LED2
+                (viewRef schematic (cellRef "KT-0603R" (libraryRef FluxLibrary)))
+            )
+                        (instance U3
+                (viewRef schematic (cellRef CH340C (libraryRef FluxLibrary)))
+            )
+                        (instance "82cac3a2-5b7a-4214-a138-b7c58e4b2798"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance K3
+                (viewRef schematic (cellRef "SRD-05VDC-SL-C" (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 EN - U4 IN"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 BS - C22 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance F1
+                (viewRef schematic (cellRef 0ZCC0150BF2C (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO3 CATHODE - LED4 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "854f472b-fabd-40d7-a4d3-549ba5f0b5c4"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO1 CATHODE - LED2 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO1 EMITTER - Q1 B"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "879bc936-e84a-4c67-8c51-22c40032c2f6"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 TXP - J2 ~"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "88122a78-565c-4fa0-8dad-792cdbe9d4c5"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 SW - C22 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "891de152-da27-445f-9f36-8d16c41b4e2d"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "C14 P2 - C15 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance J6
+                (viewRef schematic (cellRef "KF301-2P" (libraryRef FluxLibrary)))
+            )
+                        (instance D2
+                (viewRef schematic (cellRef "SMAJ24CA-TR" (libraryRef FluxLibrary)))
+            )
+                        (instance GND
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance C2
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "SW1 2 - SW2 4"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO3 CATHODE - LED4 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance GND
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance J2
+                (viewRef schematic (cellRef HR911105A (libraryRef FluxLibrary)))
+            )
+                        (instance "8f555349-dcfd-433a-a423-1bba367c551b"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance Q2
+                (viewRef schematic (cellRef 2N2222A (libraryRef FluxLibrary)))
+            )
+                        (instance R4
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO1 CATHODE - LED2 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance C6
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "R10 P2 - LED2 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 GND - U1 GND"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance U1
+                (viewRef schematic (cellRef "ESP32-WROOM-32E-N16" (libraryRef FluxLibrary)))
+            )
+                        (instance "R12 P2 - LED4 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 XO - Y1 3"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "96673df8-2467-4adc-9387-6d8539558811"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "9744f540-798d-46d6-bce2-bbfceb4242da"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "R10 P2 - LED2 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R22
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q3 C - K3 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C15
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "R13 P2 - LED1 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "9c41dac8-a71b-4af7-b295-ec18579c2e02"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO0 - R2 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C8
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO0 - R2 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R25
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "a3a22ed3-e4b3-451a-b908-279a9d336d48"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "a71a74ab-8b35-43d5-8097-6872072090a9"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 1V2O - C5 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO25 - R9 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R3
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO2 EMITTER - Q2 B"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "K2 NO - J5 2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 EN - R1 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ac4b4166-339b-46ea-93c9-f57bd8faecd7"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance D5
+                (viewRef schematic (cellRef "1N4148WS-7-F" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO27 - U2 ~RST"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "R26 P2 - LED5 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "R7 P2 - ISO1 ANODE"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "J3 S3 - J3 S4"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 3 - D2 2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance J5
+                (viewRef schematic (cellRef "KF301-2P" (libraryRef FluxLibrary)))
+            )
+                        (instance "U3 UD- - J3 D-"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "C1 P2 - SW2 2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 FB - R24 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "C14 P2 - C15 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance J3
+                (viewRef schematic (cellRef "USB Micro B" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 RXP - J2 ~"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J3 S1 - J3 S2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance K2
+                (viewRef schematic (cellRef "SRD-05VDC-SL-C" (libraryRef FluxLibrary)))
+            )
+                        (instance C17
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "bf2ab381-3b3b-42df-8ae9-2d2af10037ad"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "bfec9195-485c-4311-87f1-41e38aeb3c2a"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q2 C - K2 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO2 COLLECTOR - R20 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 SW - C22 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "c3926dc2-60ab-4d0d-b6d2-5d5a0154e228"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "R26 P2 - LED5 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 XO - Y1 3"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO26 - U2 ~INT"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 RXD0 - U3 TXD"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C10
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q3 C - K3 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R6
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "F1 P2 - U4 IN"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R23
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "cb9b86b8-a39d-415e-affe-84a96f5f1b9b"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "cd04e744-0187-4bf1-984c-8b1b53abc93c"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "cdce66d7-730b-4514-9075-03795350639d"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "D1 K - F1 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R10
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "cea1b0a1-f2f0-42e5-b3dc-933f6be2571a"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance C20
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 RXD0 - U3 TXD"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance C16
+                (viewRef schematic (cellRef "Generic Capacitor" (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 EN - U4 IN"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO19 - U2 MISO"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R13
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance L1
+                (viewRef schematic (cellRef "Generic Inductor" (libraryRef FluxLibrary)))
+            )
+                        (instance "R9 P2 - ISO3 ANODE"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 3 - D2 2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO5 - U2 ~SCS"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U3 GND - C11 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 GND - C3 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "K3 NO - J6 2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 GND - U1 GND"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "d51d41d8-6c2d-4e82-99ea-a7eef0e0f30e"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U3 UD+ - J3 D+"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "d54e94f6-21a1-4185-98f4-d6e668b7ef4f"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO5 - U2 ~SCS"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "K2 COM - J5 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "dabc6558-04ae-43f3-997d-0c771d84dcb3"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance GND
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO2 CATHODE - LED3 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 RXN - J2 ~"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "R11 P2 - LED3 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 EXRES1 - R3 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "Q1 C - K1 A2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 FB - R24 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "e723f2ba-b117-4136-91db-3bcc7626ada9"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance R2
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "e8322527-7291-4757-b61f-0bf9907798f0"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "J2 ~ - U2 PMODE0"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "e955cbda-72fc-439d-8480-4aa13f270fe0"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "ISO2 CATHODE - LED3 K"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance R12
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "K2 NO - J5 2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "R11 P2 - LED3 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 XI/CLKIN - Y1 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance J4
+                (viewRef schematic (cellRef "KF301-2P" (libraryRef FluxLibrary)))
+            )
+                        (instance "ecf141ef-d927-4a15-8277-2dcaaf29ff66"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "C14 P2 - C15 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance GND
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "ef8a6151-dfa1-4a23-b35d-d1e4d43c3991"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 3 - D2 2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO27 - U2 ~RST"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "f087b20c-631e-4090-b47f-03c59b619ed7"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "f0e51a58-0806-4016-a5d3-afe4f7b776b6"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "f10a85cf-d49e-44f5-b03a-951d400fe041"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "f1893e62-dc8a-49d9-a153-7ab0617a4da8"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "L1 P2 - C16 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance K1
+                (viewRef schematic (cellRef "SRD-05VDC-SL-C" (libraryRef FluxLibrary)))
+            )
+                        (instance "f3789f8c-7b64-4878-8383-5b7867c425e9"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance R19
+                (viewRef schematic (cellRef "Generic Resistor" (libraryRef FluxLibrary)))
+            )
+                        (instance "J2 ~ - U2 PMODE0"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "R8 P2 - ISO2 ANODE"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "f7097c78-abe2-49bf-9d84-5a8caeb1b0f4"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "F1 P2 - U4 IN"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "J1 1 - D1 A"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance ISO2
+                (viewRef schematic (cellRef PC817X1CSP9F (libraryRef FluxLibrary)))
+            )
+                        (instance "J2 SHIELD - U2 RSVD"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 TXP - J2 ~"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 EN - R1 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U2 AGND - C6 P2"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 SW - L2 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "K1 COM - J4 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "fb100cc9-7c62-4ac9-a09d-50668f0044e5"
+                (viewRef schematic (cellRef "No Connect" (libraryRef FluxLibrary)))
+            )
+                        (instance "K3 COM - J6 1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U1 IO18 - U2 SCLK"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 TAB(VOUT) - C19 P1"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance U4
+                (viewRef schematic (cellRef "MP2307DN-HW-LF-Z" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 GND - U5 EPAD"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (instance "U4 FB - R24 P2"
+                (viewRef schematic (cellRef "Net Portal" (libraryRef FluxLibrary)))
+            )
+                        (instance "U5 GND - U5 EPAD"
+                (viewRef schematic (cellRef Ground (libraryRef FluxLibrary)))
+            )
+                        (Net SPI_SCLK
+                            (joined (portRef SCLK (instanceRef U2))
+                            (portRef P1 (instanceRef "U1 IO18 - U2 SCLK"))
+                            (portRef IO18 (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 IO18 - U2 SCLK")))
+                        )
+                        (Net W5500_EXRES
+                            (joined (portRef EXRES1 (instanceRef U2))
+                            (portRef P1 (instanceRef "U2 EXRES1 - R3 P1"))
+                            (portRef P1 (instanceRef R3))
+                            (portRef P1 (instanceRef "U2 EXRES1 - R3 P1")))
+                        )
+                        (Net "Net 2"
+                            (joined (portRef EN (instanceRef U5))
+                            (portRef IN (instanceRef U5))
+                            (portRef P1 (instanceRef "F1 P2 - U4 IN"))
+                            (portRef P2 (instanceRef F1))
+                            (portRef P1 (instanceRef "F1 P2 - U4 IN"))
+                            (portRef P1 (instanceRef "F1 P2 - U4 IN")))
+                        )
+                        (Net BST_3V3
+                            (joined (portRef P1 (instanceRef C23))
+                            (portRef P1 (instanceRef "U5 BS - C23 P1"))
+                            (portRef BS (instanceRef U5))
+                            (portRef P1 (instanceRef "U5 BS - C23 P1")))
+                        )
+                        (Net RELAY3_GPIO
+                            (joined (portRef P1 (instanceRef R9))
+                            (portRef P1 (instanceRef "U1 IO25 - R9 P1"))
+                            (portRef P1 (instanceRef "U1 IO25 - R9 P1"))
+                            (portRef IO25 (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 IO25 - R9 P1"))
+                            (portRef P1 (instanceRef R12)))
+                        )
+                        (Net RELAY1_LED
+                            (joined (portRef A (instanceRef LED2))
+                            (portRef P1 (instanceRef "R10 P2 - LED2 A"))
+                            (portRef P1 (instanceRef "R10 P2 - LED2 A"))
+                            (portRef P2 (instanceRef R10)))
+                        )
+                        (Net ETH_XI
+                            (joined (portRef 1 (instanceRef Y1))
+                            (portRef "XI/CLKIN" (instanceRef U2))
+                            (portRef P1 (instanceRef "U2 XI/CLKIN - Y1 1"))
+                            (portRef P1 (instanceRef C14))
+                            (portRef P1 (instanceRef "U2 XI/CLKIN - Y1 1"))
+                            (portRef P1 (instanceRef "U2 XI/CLKIN - Y1 1")))
+                        )
+                        (Net SPI_MOSI
+                            (joined (portRef MOSI (instanceRef U2))
+                            (portRef P1 (instanceRef "U1 IO23 - U2 MOSI"))
+                            (portRef P1 (instanceRef "U1 IO23 - U2 MOSI"))
+                            (portRef IO23 (instanceRef U1)))
+                        )
+                        (Net 3V3
+                            (joined (portRef P2 (instanceRef R5))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef AVDD (instanceRef U2))
+                            (portRef AVDD (instanceRef U2))
+                            (portRef AVDD (instanceRef U2))
+                            (portRef PMODE1 (instanceRef U2))
+                            (portRef AVDD (instanceRef U2))
+                            (portRef AVDD (instanceRef U2))
+                            (portRef VDD (instanceRef U2))
+                            (portRef AVDD (instanceRef U2))
+                            (portRef PMODE0 (instanceRef U2))
+                            (portRef PMODE2 (instanceRef U2))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef R1))
+                            (portRef P1 (instanceRef C21))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef C3))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef C7))
+                            (portRef P1 (instanceRef C9))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef Pin_1 (instanceRef J7))
+                            (portRef P2 (instanceRef L2))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef C2))
+                            (portRef "~" (instanceRef J2))
+                            (portRef "~" (instanceRef J2))
+                            (portRef P2 (instanceRef R4))
+                            (portRef P1 (instanceRef C6))
+                            (portRef 3V3 (instanceRef U1))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef R22))
+                            (portRef P1 (instanceRef C8))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef C10))
+                            (portRef P2 (instanceRef R6))
+                            (portRef P1 (instanceRef C20))
+                            (portRef P1 (instanceRef R13))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef R2))
+                            (portRef P1 (instanceRef "J2 ~ - U2 PMODE0"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "J2 ~ - U2 PMODE0"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1"))
+                            (portRef P1 (instanceRef "U5 TAB(VOUT) - C19 P1")))
+                        )
+                        (Net FB_5V
+                            (joined (portRef P2 (instanceRef R24))
+                            (portRef P1 (instanceRef R25))
+                            (portRef P1 (instanceRef "U4 FB - R24 P2"))
+                            (portRef P1 (instanceRef "U4 FB - R24 P2"))
+                            (portRef FB (instanceRef U4))
+                            (portRef P1 (instanceRef "U4 FB - R24 P2")))
+                        )
+                        (Net RELAY3_BASE
+                            (joined (portRef P1 (instanceRef "ISO3 EMITTER - Q3 B"))
+                            (portRef B (instanceRef Q3))
+                            (portRef EMITTER (instanceRef ISO3))
+                            (portRef P1 (instanceRef "ISO3 EMITTER - Q3 B")))
+                        )
+                        (Net SW_BUCK_3V3
+                            (joined (portRef P1 (instanceRef "U5 SW - L2 P1"))
+                            (portRef P2 (instanceRef C23))
+                            (portRef P1 (instanceRef "U5 SW - L2 P1"))
+                            (portRef SW (instanceRef U5))
+                            (portRef P1 (instanceRef L2))
+                            (portRef P1 (instanceRef "U5 SW - L2 P1")))
+                        )
+                        (Net BST_5V
+                            (joined (portRef P1 (instanceRef C22))
+                            (portRef P1 (instanceRef "U4 BS - C22 P1"))
+                            (portRef P1 (instanceRef "U4 BS - C22 P1"))
+                            (portRef BS (instanceRef U4)))
+                        )
+                        (Net RELAY2_NO
+                            (joined (portRef P1 (instanceRef "K2 NO - J5 2"))
+                            (portRef 2 (instanceRef J5))
+                            (portRef NO (instanceRef K2))
+                            (portRef P1 (instanceRef "K2 NO - J5 2")))
+                        )
+                        (Net RELAY3_OPTO_COL
+                            (joined (portRef P1 (instanceRef R21))
+                            (portRef P1 (instanceRef "ISO3 COLLECTOR - R21 P1"))
+                            (portRef COLLECTOR (instanceRef ISO3))
+                            (portRef P1 (instanceRef "ISO3 COLLECTOR - R21 P1")))
+                        )
+                        (Net RELAY1_GPIO
+                            (joined (portRef P1 (instanceRef "U1 IO32 - R7 P1"))
+                            (portRef P1 (instanceRef "U1 IO32 - R7 P1"))
+                            (portRef P1 (instanceRef "U1 IO32 - R7 P1"))
+                            (portRef P1 (instanceRef R7))
+                            (portRef IO32 (instanceRef U1))
+                            (portRef P1 (instanceRef R10)))
+                        )
+                        (Net SPI_MISO
+                            (joined (portRef MISO (instanceRef U2))
+                            (portRef P1 (instanceRef "U1 IO19 - U2 MISO"))
+                            (portRef IO19 (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 IO19 - U2 MISO")))
+                        )
+                        (Net RELAY1_COM
+                            (joined (portRef P1 (instanceRef "K1 COM - J4 1"))
+                            (portRef 1 (instanceRef J4))
+                            (portRef COM (instanceRef K1))
+                            (portRef P1 (instanceRef "K1 COM - J4 1")))
+                        )
+                        (Net ETH_RST
+                            (joined (portRef P1 (instanceRef "U1 IO27 - U2 ~RST"))
+                            (portRef "~RST" (instanceRef U2))
+                            (portRef IO27 (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 IO27 - U2 ~RST"))
+                            (portRef P1 (instanceRef R6))
+                            (portRef P1 (instanceRef "U1 IO27 - U2 ~RST")))
+                        )
+                        (Net RELAY2_COIL_LOW
+                            (joined (portRef P1 (instanceRef "Q2 C - K2 A2"))
+                            (portRef P1 (instanceRef "Q2 C - K2 A2"))
+                            (portRef A (instanceRef D4))
+                            (portRef C (instanceRef Q2))
+                            (portRef A2 (instanceRef K2))
+                            (portRef P1 (instanceRef "Q2 C - K2 A2")))
+                        )
+                        (Net ETH_RX_P
+                            (joined (portRef RXP (instanceRef U2))
+                            (portRef P1 (instanceRef "U2 RXP - J2 ~"))
+                            (portRef "~" (instanceRef J2))
+                            (portRef P1 (instanceRef "U2 RXP - J2 ~")))
+                        )
+                        (Net RELAY3_COM
+                            (joined (portRef P1 (instanceRef "K3 COM - J6 1"))
+                            (portRef COM (instanceRef K3))
+                            (portRef 1 (instanceRef J6))
+                            (portRef P1 (instanceRef "K3 COM - J6 1")))
+                        )
+                        (Net ETH_RX_N
+                            (joined (portRef RXN (instanceRef U2))
+                            (portRef P1 (instanceRef "U2 RXN - J2 ~"))
+                            (portRef "~" (instanceRef J2))
+                            (portRef P1 (instanceRef "U2 RXN - J2 ~")))
+                        )
+                        (Net RELAY1_OPTO_LED
+                            (joined (portRef P1 (instanceRef "R7 P2 - ISO1 ANODE"))
+                            (portRef P2 (instanceRef R7))
+                            (portRef ANODE (instanceRef ISO1))
+                            (portRef P1 (instanceRef "R7 P2 - ISO1 ANODE")))
+                        )
+                        (Net ETH_INT
+                            (joined (portRef P1 (instanceRef R5))
+                            (portRef "~INT" (instanceRef U2))
+                            (portRef P1 (instanceRef "U1 IO26 - U2 ~INT"))
+                            (portRef P1 (instanceRef "U1 IO26 - U2 ~INT"))
+                            (portRef IO26 (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 IO26 - U2 ~INT")))
+                        )
+                        (Net ETH_TX_P
+                            (joined (portRef TXP (instanceRef U2))
+                            (portRef P1 (instanceRef "U2 TXP - J2 ~"))
+                            (portRef "~" (instanceRef J2))
+                            (portRef P1 (instanceRef "U2 TXP - J2 ~")))
+                        )
+                        (Net RELAY2_COM
+                            (joined (portRef P1 (instanceRef "K2 COM - J5 1"))
+                            (portRef 1 (instanceRef J5))
+                            (portRef COM (instanceRef K2))
+                            (portRef P1 (instanceRef "K2 COM - J5 1")))
+                        )
+                        (Net RELAY3_LED
+                            (joined (portRef P1 (instanceRef "R12 P2 - LED4 A"))
+                            (portRef A (instanceRef LED4))
+                            (portRef P1 (instanceRef "R12 P2 - LED4 A"))
+                            (portRef P2 (instanceRef R12)))
+                        )
+                        (Net UART0_RX
+                            (joined (portRef P1 (instanceRef "U1 RXD0 - U3 TXD"))
+                            (portRef Pin_4 (instanceRef J7))
+                            (portRef TXD (instanceRef U3))
+                            (portRef RXD0 (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 RXD0 - U3 TXD"))
+                            (portRef P1 (instanceRef "U1 RXD0 - U3 TXD")))
+                        )
+                        (Net SW_BUCK
+                            (joined (portRef P1 (instanceRef "U4 SW - C22 P2"))
+                            (portRef P2 (instanceRef C22))
+                            (portRef P1 (instanceRef "U4 SW - C22 P2"))
+                            (portRef P1 (instanceRef "U4 SW - C22 P2"))
+                            (portRef P1 (instanceRef L1))
+                            (portRef SW (instanceRef U4)))
+                        )
+                        (Net GND
+                            (joined (portRef 2 (instanceRef SW1))
+                            (portRef 4 (instanceRef SW1))
+                            (portRef GND (instanceRef Y1))
+                            (portRef GND (instanceRef Y1))
+                            (portRef GND (instanceRef "J2 SHIELD - U2 RSVD"))
+                            (portRef GND (instanceRef "J3 S1 - J3 S2"))
+                            (portRef GND (instanceRef "U3 GND - C11 P2"))
+                            (portRef GND (instanceRef "C14 P2 - C15 P2"))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef E (instanceRef Q1))
+                            (portRef P2 (instanceRef C11))
+                            (portRef AGND (instanceRef U2))
+                            (portRef AGND (instanceRef U2))
+                            (portRef RSVD (instanceRef U2))
+                            (portRef RSVD (instanceRef U2))
+                            (portRef AGND (instanceRef U2))
+                            (portRef RSVD (instanceRef U2))
+                            (portRef AGND (instanceRef U2))
+                            (portRef RSVD (instanceRef U2))
+                            (portRef AGND (instanceRef U2))
+                            (portRef GND (instanceRef U2))
+                            (portRef RSVD (instanceRef U2))
+                            (portRef RSVD (instanceRef U2))
+                            (portRef AGND (instanceRef U2))
+                            (portRef GND (instanceRef "C14 P2 - C15 P2"))
+                            (portRef GND (instanceRef "ISO2 CATHODE - LED3 K"))
+                            (portRef GND (instanceRef "J1 3 - D2 2"))
+                            (portRef GND (instanceRef "J1 3 - D2 2"))
+                            (portRef GND (instanceRef "U1 GND - U1 GND"))
+                            (portRef 2 (instanceRef J1))
+                            (portRef 3 (instanceRef J1))
+                            (portRef GND (instanceRef "U1 GND - C3 P2"))
+                            (portRef 2 (instanceRef SW2))
+                            (portRef 4 (instanceRef SW2))
+                            (portRef E (instanceRef Q3))
+                            (portRef P2 (instanceRef C21))
+                            (portRef GND (instanceRef "U3 GND - C11 P2"))
+                            (portRef GND (instanceRef "J3 S6 - J7 Pin_2"))
+                            (portRef GND (instanceRef U5))
+                            (portRef EPAD (instanceRef U5))
+                            (portRef GND (instanceRef "J1 3 - D2 2"))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef GND (instanceRef "U5 GND - U5 EPAD"))
+                            (portRef GND (instanceRef "ISO1 CATHODE - LED2 K"))
+                            (portRef GND (instanceRef "J1 3 - D2 2"))
+                            (portRef GND (instanceRef "ISO3 CATHODE - LED4 K"))
+                            (portRef P2 (instanceRef C4))
+                            (portRef K (instanceRef LED1))
+                            (portRef CATHODE (instanceRef ISO3))
+                            (portRef P2 (instanceRef C3))
+                            (portRef P2 (instanceRef C5))
+                            (portRef P2 (instanceRef C7))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef P2 (instanceRef C9))
+                            (portRef GND (instanceRef GND))
+                            (portRef GND (instanceRef GND))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef K (instanceRef LED5))
+                            (portRef GND (instanceRef "J3 S6 - J7 Pin_2"))
+                            (portRef GND (instanceRef "U5 GND - U5 EPAD"))
+                            (portRef P2 (instanceRef C14))
+                            (portRef K (instanceRef LED3))
+                            (portRef GND (instanceRef "J3 S3 - J3 S4"))
+                            (portRef P2 (instanceRef C1))
+                            (portRef CATHODE (instanceRef ISO1))
+                            (portRef GND (instanceRef "SW1 2 - SW2 4"))
+                            (portRef Pin_2 (instanceRef J7))
+                            (portRef K (instanceRef LED4))
+                            (portRef GND (instanceRef "U5 GND - U5 EPAD"))
+                            (portRef K (instanceRef LED2))
+                            (portRef GND (instanceRef U3))
+                            (portRef GND (instanceRef "ISO3 CATHODE - LED4 K"))
+                            (portRef GND (instanceRef "ISO1 CATHODE - LED2 K"))
+                            (portRef GND (instanceRef "C14 P2 - C15 P2"))
+                            (portRef 2 (instanceRef D2))
+                            (portRef GND (instanceRef GND))
+                            (portRef P2 (instanceRef C2))
+                            (portRef GND (instanceRef "SW1 2 - SW2 4"))
+                            (portRef GND (instanceRef "ISO3 CATHODE - LED4 K"))
+                            (portRef GND (instanceRef GND))
+                            (portRef SHIELD (instanceRef J2))
+                            (portRef SHIELD (instanceRef J2))
+                            (portRef E (instanceRef Q2))
+                            (portRef GND (instanceRef "ISO1 CATHODE - LED2 K"))
+                            (portRef P2 (instanceRef C6))
+                            (portRef GND (instanceRef "U1 GND - U1 GND"))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef GND (instanceRef U1))
+                            (portRef P2 (instanceRef C15))
+                            (portRef P2 (instanceRef C8))
+                            (portRef P2 (instanceRef R25))
+                            (portRef P2 (instanceRef R3))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef GND (instanceRef "J3 S3 - J3 S4"))
+                            (portRef GND (instanceRef "J1 3 - D2 2"))
+                            (portRef GND (instanceRef "C1 P2 - SW2 2"))
+                            (portRef GND (instanceRef "C14 P2 - C15 P2"))
+                            (portRef S1 (instanceRef J3))
+                            (portRef S2 (instanceRef J3))
+                            (portRef S4 (instanceRef J3))
+                            (portRef GND (instanceRef J3))
+                            (portRef S6 (instanceRef J3))
+                            (portRef S5 (instanceRef J3))
+                            (portRef S3 (instanceRef J3))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef GND (instanceRef "J3 S1 - J3 S2"))
+                            (portRef P2 (instanceRef C17))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef P2 (instanceRef C10))
+                            (portRef P2 (instanceRef R23))
+                            (portRef P2 (instanceRef C20))
+                            (portRef P2 (instanceRef C16))
+                            (portRef GND (instanceRef "J1 3 - D2 2"))
+                            (portRef GND (instanceRef "U3 GND - C11 P2"))
+                            (portRef GND (instanceRef "U1 GND - C3 P2"))
+                            (portRef GND (instanceRef "U1 GND - U1 GND"))
+                            (portRef GND (instanceRef GND))
+                            (portRef GND (instanceRef "ISO2 CATHODE - LED3 K"))
+                            (portRef GND (instanceRef "ISO2 CATHODE - LED3 K"))
+                            (portRef GND (instanceRef "C14 P2 - C15 P2"))
+                            (portRef GND (instanceRef GND))
+                            (portRef GND (instanceRef "J1 3 - D2 2"))
+                            (portRef CATHODE (instanceRef ISO2))
+                            (portRef GND (instanceRef "J2 SHIELD - U2 RSVD"))
+                            (portRef GND (instanceRef "U2 AGND - C6 P2"))
+                            (portRef GND (instanceRef U4))
+                            (portRef EPAD (instanceRef U4))
+                            (portRef GND (instanceRef "U5 GND - U5 EPAD"))
+                            (portRef GND (instanceRef "U5 GND - U5 EPAD")))
+                        )
+                        (Net RELAY2_GPIO
+                            (joined (portRef P1 (instanceRef R11))
+                            (portRef P1 (instanceRef "U1 IO33 - R8 P1"))
+                            (portRef P1 (instanceRef R8))
+                            (portRef P1 (instanceRef "U1 IO33 - R8 P1"))
+                            (portRef P1 (instanceRef "U1 IO33 - R8 P1"))
+                            (portRef IO33 (instanceRef U1)))
+                        )
+                        (Net USB_D_N
+                            (joined (portRef P1 (instanceRef "U3 UD- - J3 D-"))
+                            (portRef "UD-" (instanceRef U3))
+                            (portRef P1 (instanceRef "U3 UD- - J3 D-"))
+                            (portRef "D-" (instanceRef J3)))
+                        )
+                        (Net RELAY2_BASE
+                            (joined (portRef P1 (instanceRef "ISO2 EMITTER - Q2 B"))
+                            (portRef B (instanceRef Q2))
+                            (portRef P1 (instanceRef "ISO2 EMITTER - Q2 B"))
+                            (portRef EMITTER (instanceRef ISO2)))
+                        )
+                        (Net LED5_5V_IND
+                            (joined (portRef P2 (instanceRef R26))
+                            (portRef A (instanceRef LED5))
+                            (portRef P1 (instanceRef "R26 P2 - LED5 A"))
+                            (portRef P1 (instanceRef "R26 P2 - LED5 A")))
+                        )
+                        (Net VIN_PROT
+                            (joined (portRef K (instanceRef D1))
+                            (portRef P1 (instanceRef "D1 K - F1 P1"))
+                            (portRef P1 (instanceRef F1))
+                            (portRef P1 (instanceRef "D1 K - F1 P1")))
+                        )
+                        (Net UART0_TX
+                            (joined (portRef P1 (instanceRef "U1 TXD0 - U3 RXD"))
+                            (portRef P1 (instanceRef "U1 TXD0 - U3 RXD"))
+                            (portRef P1 (instanceRef "U1 TXD0 - U3 RXD"))
+                            (portRef Pin_3 (instanceRef J7))
+                            (portRef RXD (instanceRef U3))
+                            (portRef TXD0 (instanceRef U1)))
+                        )
+                        (Net W5500_1V2O
+                            (joined (portRef P1 (instanceRef "U2 1V2O - C5 P1"))
+                            (portRef 1V2O (instanceRef U2))
+                            (portRef P1 (instanceRef C5))
+                            (portRef P1 (instanceRef "U2 1V2O - C5 P1")))
+                        )
+                        (Net RELAY1_BASE
+                            (joined (portRef P1 (instanceRef "ISO1 EMITTER - Q1 B"))
+                            (portRef B (instanceRef Q1))
+                            (portRef EMITTER (instanceRef ISO1))
+                            (portRef P1 (instanceRef "ISO1 EMITTER - Q1 B")))
+                        )
+                        (Net BOOT
+                            (joined (portRef 3 (instanceRef SW1))
+                            (portRef 1 (instanceRef SW1))
+                            (portRef P1 (instanceRef "U1 IO0 - R2 P2"))
+                            (portRef IO0 (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 IO0 - R2 P2"))
+                            (portRef P1 (instanceRef "U1 IO0 - R2 P2"))
+                            (portRef P2 (instanceRef R2)))
+                        )
+                        (Net VIN_BUCK
+                            (joined (portRef P1 (instanceRef "U4 EN - U4 IN"))
+                            (portRef P1 (instanceRef "U4 EN - U4 IN"))
+                            (portRef EN (instanceRef U4))
+                            (portRef IN (instanceRef U4)))
+                        )
+                        (Net RELAY3_COIL_LOW
+                            (joined (portRef C (instanceRef Q3))
+                            (portRef P1 (instanceRef "Q3 C - K3 A2"))
+                            (portRef A2 (instanceRef K3))
+                            (portRef P1 (instanceRef "Q3 C - K3 A2"))
+                            (portRef A (instanceRef D5))
+                            (portRef P1 (instanceRef "Q3 C - K3 A2")))
+                        )
+                        (Net RELAY2_OPTO_COL
+                            (joined (portRef P1 (instanceRef "ISO2 COLLECTOR - R20 P1"))
+                            (portRef P1 (instanceRef R20))
+                            (portRef P1 (instanceRef "ISO2 COLLECTOR - R20 P1"))
+                            (portRef COLLECTOR (instanceRef ISO2)))
+                        )
+                        (Net 5V
+                            (joined (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P2 (instanceRef R21))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef C11))
+                            (portRef P2 (instanceRef R20))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef R24))
+                            (portRef K (instanceRef D3))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef R26))
+                            (portRef K (instanceRef D4))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef VCC (instanceRef U3))
+                            (portRef A1 (instanceRef K3))
+                            (portRef K (instanceRef D5))
+                            (portRef VBUS (instanceRef J3))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef A1 (instanceRef K2))
+                            (portRef P1 (instanceRef C17))
+                            (portRef P1 (instanceRef C16))
+                            (portRef P2 (instanceRef L1))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef P1 (instanceRef "L1 P2 - C16 P1"))
+                            (portRef A1 (instanceRef K1))
+                            (portRef P2 (instanceRef R19)))
+                        )
+                        (Net USB_D_P
+                            (joined (portRef P1 (instanceRef "U3 UD+ - J3 D+"))
+                            (portRef "UD+" (instanceRef U3))
+                            (portRef "D+" (instanceRef J3))
+                            (portRef P1 (instanceRef "U3 UD+ - J3 D+")))
+                        )
+                        (Net RELAY3_NO
+                            (joined (portRef P1 (instanceRef "K3 NO - J6 2"))
+                            (portRef NO (instanceRef K3))
+                            (portRef 2 (instanceRef J6))
+                            (portRef P1 (instanceRef "K3 NO - J6 2")))
+                        )
+                        (Net RELAY2_LED
+                            (joined (portRef P2 (instanceRef R11))
+                            (portRef A (instanceRef LED3))
+                            (portRef P1 (instanceRef "R11 P2 - LED3 A"))
+                            (portRef P1 (instanceRef "R11 P2 - LED3 A")))
+                        )
+                        (Net ETH_XO
+                            (joined (portRef 3 (instanceRef Y1))
+                            (portRef XO (instanceRef U2))
+                            (portRef P1 (instanceRef "U2 XO - Y1 3"))
+                            (portRef P1 (instanceRef "U2 XO - Y1 3"))
+                            (portRef P1 (instanceRef C15))
+                            (portRef P1 (instanceRef "U2 XO - Y1 3")))
+                        )
+                        (Net LED_3V3_PWR
+                            (joined (portRef P1 (instanceRef "R13 P2 - LED1 A"))
+                            (portRef A (instanceRef LED1))
+                            (portRef P1 (instanceRef "R13 P2 - LED1 A"))
+                            (portRef P2 (instanceRef R13)))
+                        )
+                        (Net ETH_TX_N
+                            (joined (portRef TXN (instanceRef U2))
+                            (portRef P1 (instanceRef "U2 TXN - J2 ~"))
+                            (portRef P1 (instanceRef "U2 TXN - J2 ~"))
+                            (portRef "~" (instanceRef J2)))
+                        )
+                        (Net ETH_CS
+                            (joined (portRef P1 (instanceRef "U1 IO5 - U2 ~SCS"))
+                            (portRef "~SCS" (instanceRef U2))
+                            (portRef P1 (instanceRef R4))
+                            (portRef IO5 (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 IO5 - U2 ~SCS"))
+                            (portRef P1 (instanceRef "U1 IO5 - U2 ~SCS")))
+                        )
+                        (Net RELAY3_OPTO_LED
+                            (joined (portRef P2 (instanceRef R9))
+                            (portRef ANODE (instanceRef ISO3))
+                            (portRef P1 (instanceRef "R9 P2 - ISO3 ANODE"))
+                            (portRef P1 (instanceRef "R9 P2 - ISO3 ANODE")))
+                        )
+                        (Net RELAY1_NO
+                            (joined (portRef P1 (instanceRef "K1 NO - J4 2"))
+                            (portRef P1 (instanceRef "K1 NO - J4 2"))
+                            (portRef 2 (instanceRef J4))
+                            (portRef NO (instanceRef K1)))
+                        )
+                        (Net RELAY2_OPTO_LED
+                            (joined (portRef P1 (instanceRef "R8 P2 - ISO2 ANODE"))
+                            (portRef P2 (instanceRef R8))
+                            (portRef P1 (instanceRef "R8 P2 - ISO2 ANODE"))
+                            (portRef ANODE (instanceRef ISO2)))
+                        )
+                        (Net W5500_TOCAP
+                            (joined (portRef P1 (instanceRef "U2 TOCAP - C4 P1"))
+                            (portRef TOCAP (instanceRef U2))
+                            (portRef P1 (instanceRef "U2 TOCAP - C4 P1"))
+                            (portRef P1 (instanceRef C4)))
+                        )
+                        (Net VIN_RAW
+                            (joined (portRef A (instanceRef D1))
+                            (portRef P1 (instanceRef "J1 1 - D1 A"))
+                            (portRef 1 (instanceRef J1))
+                            (portRef P1 (instanceRef "J1 1 - D1 A"))
+                            (portRef 1 (instanceRef D2))
+                            (portRef P1 (instanceRef "J1 1 - D1 A")))
+                        )
+                        (Net EN
+                            (joined (portRef P1 (instanceRef "U1 EN - R1 P2"))
+                            (portRef P2 (instanceRef R1))
+                            (portRef 3 (instanceRef SW2))
+                            (portRef 1 (instanceRef SW2))
+                            (portRef P1 (instanceRef "U1 EN - R1 P2"))
+                            (portRef P1 (instanceRef C1))
+                            (portRef EN (instanceRef U1))
+                            (portRef P1 (instanceRef "U1 EN - R1 P2"))
+                            (portRef P1 (instanceRef "U1 EN - R1 P2")))
+                        )
+                        (Net RELAY1_OPTO_COL
+                            (joined (portRef P1 (instanceRef "ISO1 COLLECTOR - R19 P1"))
+                            (portRef P1 (instanceRef "ISO1 COLLECTOR - R19 P1"))
+                            (portRef COLLECTOR (instanceRef ISO1))
+                            (portRef P1 (instanceRef R19)))
+                        )
+                        (Net FB_3V3
+                            (joined (portRef P1 (instanceRef "U5 FB - R22 P2"))
+                            (portRef P1 (instanceRef "U5 FB - R22 P2"))
+                            (portRef FB (instanceRef U5))
+                            (portRef P1 (instanceRef "U5 FB - R22 P2"))
+                            (portRef P2 (instanceRef R22))
+                            (portRef P1 (instanceRef R23)))
+                        )
+                        (Net RELAY1_COIL_LOW
+                            (joined (portRef P1 (instanceRef "Q1 C - K1 A2"))
+                            (portRef C (instanceRef Q1))
+                            (portRef A (instanceRef D3))
+                            (portRef P1 (instanceRef "Q1 C - K1 A2"))
+                            (portRef P1 (instanceRef "Q1 C - K1 A2"))
+                            (portRef A2 (instanceRef K1)))
+                        )
+                    )
+                )
+            )
+        )
+        (design "Portero Bot PCB V2"
+            (cellRef "Portero Bot PCB V2_top" (libraryRef Main))
+        )
+)

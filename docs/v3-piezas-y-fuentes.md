@@ -15,8 +15,8 @@ Investigado el 2026-12-23. «Leído» = visto en la hoja de datos o en la ficha 
 |---|---|---|
 | ESP32-WROOM-32E | IO13 = 16, IO32 = 8, IO33 = 9, IO25 = 10, IO26 = 11, IO27 = 12 | Leído (Espressif) |
 | W5500 | 1 TXN, 2 TXP, 5 RXN, 6 RXP, 25 LINKLED, 27 ACTLED, 30 XI, 31 XO | Leído (WIZnet) |
-| HR911105A | 1 TD+, 2 TD−, 3 RD+, 4 TCT, 5 RCT, 6 RD−, 7 NC | KiCad. La hoja del HR911103A NO aplica: numera distinto |
-| SRD-05VDC-SL-C | 1 COM, 2 y 5 bobina, 3 NO, 4 NC | KiCad |
+| HR911105A | 1 TD+, 2 TD−, 3 RD+, 4 TCT, 5 RCT, 6 RD−, 7 NC, 8 chasis; LED: 9 y 12 ánodo, 10 y 11 cátodo | KiCad + esquema independiente (mikrocontroller.net 686538). Hoja del fabricante sin conseguir; la del HR911103A NO aplica |
+| SRD-05VDC-SL-C | 1 COM, 2 y 5 bobina, 3 NO, 4 NC; bobina 71.4 mA | Hoja Songle: COM y bobina coinciden con la huella. NO/NC: KiCad; confirmar con multímetro |
 | CH340C | 1 GND, 2 TXD, 3 RXD, 4 V3, 5 UD+, 6 UD−, 16 VCC | KiCad |
 | TLV1117LV33 | 1 GND, 2 y aleta OUT, 3 IN; entrada máx. 5.5 V (6 V absoluto) | Leído (TI) |
 
@@ -35,9 +35,11 @@ C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C
   El SMAJ24CA recorta a 38.9 V y el módulo admite 36 V: margen corto en transitorios fuertes.
 - **Relevadores:** LED del optoacoplador con 330 Ω (6 mA) en vez de 1 kΩ, porque la ficha del PC817C se contradice en CTR (100 % o 200 % mín.).
   LED indicador de 1 kΩ en paralelo con cada bobina. K4 en GPIO13 (pad 16), bornera J8 de 3: COM, NO, NC. Solo ≤ 24 V.
-- **LED del RJ45:** 330 Ω a LINKLED y ACTLED; polaridad de los pines 9–12 del HR911105A **sin verificar**.
+- **LED del RJ45:** 330 Ω a LINKLED y ACTLED (activos en bajo).
+- **ERC:** una excepción registrada en `portero-bot-v3.kicad_pro`: V3 del CH340C unido a 3V3, como pide su hoja a 3.3 V.
+- **GPIO13 al reiniciar:** entrada con pull-down interno (tabla IO_MUX del ESP32, texto extraído); el optoacoplador queda apagado.
 
 ## Trampas del generador
-- `scripts/30_gen_schematic.py` escribe sobre `portero-bot-v2.kicad_sch`: usar script y nombre V3 aparte.
+- V3: `scripts/31_gen_schematic_v3.py` (circuito) y `scripts/32_check_v3.py` (comprobación por función, escrita aparte). El 30 es solo de la V2 y escribe sobre `portero-bot-v2.kicad_sch`.
 - Descarta en silencio las referencias que falten en `master.json`. Partir de las redes de la PLACA, no de `data/`.
 - El ERC con símbolos «caja» casi no prueba nada: comparar `kicad-cli sch export netlist` contra la tabla pad–red prevista.

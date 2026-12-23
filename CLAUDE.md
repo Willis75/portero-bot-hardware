@@ -63,7 +63,8 @@ expanden a todos sus pads.
 - 🔴 **NO fabricar la V2.** K1–K3 tienen mal los pines: el SRD-05VDC lleva bobina en 2 y 5, COM 1, NO 3, NC 4
   (`RELAY` en `scripts/30_gen_schematic.py` dice otra cosa). Además: MP2307 con pines 6/7 a la entrada, sin plano de
   tierra, inductores y cristal lejos de sus chips.
-- **V3 en curso** (rama `v3-4-relevadores`): K4 de reserva en GPIO13, módulos de alimentación, placa reacomodada.
+- **V3 en curso** (rama `v3-4-relevadores`): esquemático listo en `kicad/portero-bot-v3.kicad_sch`; se edita en `scripts/31_gen_schematic_v3.py`,
+  nunca a mano, y se comprueba con `scripts/32_check_v3.py`. Piezas y fuentes: `docs/v3-piezas-y-fuentes.md`. Falta placa, firmware y archivos de fabricación.
 
 - Hecho: ruteo, DRC (0 errores), Gerbers/BOM/CPL (`JLCPCB-UPLOAD/`); firmware ESP32 (HTTP API + OTA +
   Ethernet/WiFi) en `firmware/src/main.cpp`.

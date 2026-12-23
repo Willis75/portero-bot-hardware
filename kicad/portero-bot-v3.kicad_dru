@@ -1,0 +1,8 @@
+(version 1)
+# Contactos de relevador (max 24 V) contra logica, fuentes y tierra: 3 mm. Los pads NC sin usar no cuentan.
+(rule "contactos_a_logica"
+  (condition "A.NetClass == 'Contactos' && B.NetClass != 'Contactos' && B.NetName != 'unconnected*'")
+  (constraint clearance (min 3mm)))
+(rule "contactos_entre_si"
+  (condition "A.NetClass == 'Contactos' && B.NetClass == 'Contactos'")
+  (constraint clearance (min 1.5mm)))

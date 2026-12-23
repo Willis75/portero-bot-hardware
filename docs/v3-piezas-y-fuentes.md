@@ -70,3 +70,10 @@ C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C
 - **Rieles: propios, arriba y abajo** (`scripts/38_panel_v3.py`, lo llama `37`): dos de 5 mm con ranura de 2 mm y 7 pestañas perforadas; panel 100 × 114, la placa sigue en 100 × 100. En JLCPCB elegir **«Edge Rails/Fiducials: Added by Customer»**; si se deja «Added by JLCPCB» agrega otras dos a los lados (110 × 114) y topan con J1, J2 y J3. Subir `portero-bot-v3-panel-gerbers.zip`. El DRC del panel da 20 avisos esperados (perforaciones sin cobre dentro de la zona de antena de U1) además de los 3 conocidos.
 - **Cotización con el panel (2026-12-23, 5 placas, Standard, sin envío ni impuestos): 2 armadas 149.29 USD, 5 armadas 211.13 USD.** Colocación sobre el panel revisada. El borrador `portero-bot-v3-panel-gerbers` quedó en 5 armadas.
 - U1 y C26 obligan a ensamble Standard.
+
+## Revisión final antes de pedir (2026-12-23)
+- 🔴 **Abierto, comprobar antes de pagar: NO y NC de K1–K4.** El diagrama de Songle dibuja en reposo el contacto inferior derecho (COM a la izquierda) cerrado, pero no dice desde qué cara se mira. Coincide con la huella (NC = pad 4) **solo si es vista por abajo**. Si fuera por arriba, los portones quedarían con el contacto cerrado en reposo. Prueba con un SRD-05VDC-SL-C suelto, sin energía y visto por el lado de las patas, con COM a la izquierda entre las dos de bobina: COM debe dar continuidad con la de abajo a la derecha (NC) y no con la de arriba a la derecha (NO).
+- Repetido: ERC 0, 434 comprobaciones del circuito sin fallas, DRC 0 errores y los 3 avisos conocidos, 0 sin conectar, paridad 0, `36_` sin fallas. Pads de la placa = circuito. Panel = placa (piezas, redes y 968 pistas y vías). BOM y CPL con las 101 piezas; el zip coincide con `gerbers/`.
+- PS1: la MORNSUN equivalente admite 1000 µF a la salida; hay 200 µF nominales.
+- Mejoras opcionales, no impiden pedir: (1) U3 siempre está alimentado, así que su TXD choca con un adaptador conectado a RX de J7: usar el USB, o J7 solo para leer; (2) C10 queda a 8.8 mm de la pata 28 de U2.
+- Sin verificar: funcionamiento en hardware y existencias del día del pedido.

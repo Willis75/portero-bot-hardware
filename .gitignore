@@ -31,3 +31,6 @@ firmware/.vscode/
 # OS
 .DS_Store
 Thumbs.db
+
+# Modelos 3D exportados (regenerables, ~33 MB)
+3d/

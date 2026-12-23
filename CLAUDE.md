@@ -60,6 +60,11 @@ expanden a todos sus pads.
 
 ## Estado real y siguiente paso
 
+- 🔴 **NO fabricar la V2.** K1–K3 tienen mal los pines: el SRD-05VDC lleva bobina en 2 y 5, COM 1, NO 3, NC 4
+  (`RELAY` en `scripts/30_gen_schematic.py` dice otra cosa). Además: MP2307 con pines 6/7 a la entrada, sin plano de
+  tierra, inductores y cristal lejos de sus chips.
+- **V3 en curso** (rama `v3-4-relevadores`): K4 de reserva en GPIO13, módulos de alimentación, placa reacomodada.
+
 - Hecho: ruteo, DRC (0 errores), Gerbers/BOM/CPL (`JLCPCB-UPLOAD/`); firmware ESP32 (HTTP API + OTA +
   Ethernet/WiFi) en `firmware/src/main.cpp`.
 - Sin confirmar: pedido a JLCPCB y prueba del firmware en hardware real.

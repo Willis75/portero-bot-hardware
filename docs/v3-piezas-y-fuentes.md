@@ -51,3 +51,10 @@ C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C
 - Leídos en JLCPCB/LCSC y correctos: C2289, C14663, C15849, C22865, C124378, C84681, C32843, C495358, C72480, C474881.
 - **Sin verificar:** código de compra de PS1; hoja del fabricante del HR911105A; huella MX126 contra bornera KF301; huella R-78B-2.0 contra K7805-2000R3; existencias.
 - La excepción del ERC depende de la posición de U3 y U4 en la hoja: si el dibujo cambia, `32_check_v3.py` la marcará.
+
+## Piezas contra huella (2026-12-23, dibujos del fabricante leídos)
+- **PS1:** MORNSUN K7805-2000R3 = **C970791** (JLCPCB: 1330 disponibles, 3.70 USD el 2026-12-23). 1 Vin, 2 GND, 3 +Vo; paso 2.54, barreno 1.2, cuerpo 11.5 × 9.0
+  centrado en el pin 2, fila de patas a 2.15 mm del borde cercano. La huella R-78B-2.0 coincide (2.0 y 8.5 de fondo): el cuerpo real sale 0.15 y 0.35 mm más, sin choques.
+- **Borneras KF301-5.0:** paso 5.0, pata Ø1.0 (barreno pedido 1.2, huella 1.3), fondo 7.6: 3.6 mm al frente (entrada de cable) y 4.0 atrás. La huella MX126 (3.8 y 4.0) sirve.
+- **HR911105A:** pines y LED iguales a los de V3 (1 TD+, 2 TD−, 3 RD+, 4 y 5 tomas centrales, 6 RD−, 12 ánodo y 11 cátodo del amarillo); cotas 21.30 × 16.04, 10.90, 3.05 y 4.90 iguales a la huella.
+- Esto reemplaza lo marcado arriba como «sin verificar» para estas tres piezas.

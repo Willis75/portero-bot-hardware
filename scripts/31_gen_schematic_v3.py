@@ -38,7 +38,7 @@ add("D1", "Device:D_Schottky", "SS34", SMA, "C8678", p1="VIN_PROT", p2="VIN_RAW"
 add("F1", "Device:Polyfuse", "1.1A 33V", "Fuse:Fuse_1812_4532Metric", "C495358", p1="VIN_PROT", p2="VIN_BUCK")
 add("C26", "Device:C_Polarized", "100uF 50V", "Capacitor_SMD:CP_Elec_8x10", "C72480", p1="VIN_BUCK", p2="GND")
 C("C24", "10uF 50V", "C13585", "VIN_BUCK", fp=C12); C("C25", "10uF 50V", "C13585", "VIN_BUCK", fp=C12)
-add("PS1", "Regulator_Linear:L7805", "K7805-2000R3", "Converter_DCDC:Converter_DCDC_RECOM_R-78B-2.0_THT", "", p1="VIN_BUCK", p2="GND", p3="5V")
+add("PS1", "Regulator_Linear:L7805", "K7805-2000R3", "Converter_DCDC:Converter_DCDC_RECOM_R-78B-2.0_THT", "C970791", p1="VIN_BUCK", p2="GND", p3="5V")
 C("C16", "100uF", "C2840614", "5V", fp=C1210); C("C17", "100uF", "C2840614", "5V", fp=C1210)
 R("R26", "1k", "C21190", "5V", "LED5_A")
 add("LED5", "Device:LED", "KT-0603R", L6, "C2286", p1="GND", p2="LED5_A")

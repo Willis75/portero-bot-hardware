@@ -68,7 +68,7 @@ C132563 Amphenol 10118194-0001LF · C474882 KF301-5.0-3P · C8678 SS34 40 V · C
 - LED2, LED3, LED4 y LED6 llevan el ánodo hacia abajo; LED1 y LED5, hacia arriba. Es a propósito.
 - **Al procesar el BOM, JLCPCB cambia U3 a C7464026 y desmarca J3:** volver a elegir C84681 y marcar J3 antes de seguir.
 - **Rieles: propios, arriba y abajo** (`scripts/38_panel_v3.py`, lo llama `37`): dos de 5 mm con ranura de 2 mm y 7 pestañas perforadas; panel 100 × 114, la placa sigue en 100 × 100. En JLCPCB elegir **«Edge Rails/Fiducials: Added by Customer»**; si se deja «Added by JLCPCB» agrega otras dos a los lados (110 × 114) y topan con J1, J2 y J3. Subir `portero-bot-v3-panel-gerbers.zip`. El DRC del panel da 20 avisos esperados (perforaciones sin cobre dentro de la zona de antena de U1) además de los 3 conocidos.
-- **Cotización con el panel (2026-12-23, 5 placas, Standard, sin envío ni impuestos): 2 armadas 149.29 USD, 5 armadas 211.13 USD.** Colocación sobre el panel revisada. El borrador `portero-bot-v3-panel-gerbers` quedó en 5 armadas.
+- **Cotización con el panel (2026-12-23, 5 placas, Standard, sin envío ni impuestos): 2 armadas 149.29 USD, 5 armadas 211.13 USD.** Colocación sobre el panel revisada. El borrador `portero-bot-v3-panel-gerbers` quedó en **2 armadas** (149.29 USD, 1.32 kg, 41 de 41 piezas). Envío a México estimado con una cotización en blanco de 1.30 kg: DHL 35.61 USD; el definitivo sale al pagar. Sin impuestos de importación.
 - U1 y C26 obligan a ensamble Standard.
 
 ## Revisión final antes de pedir (2026-12-23)
